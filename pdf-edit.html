@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>✏️ File Edit</title>
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css?v=3">
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
@@ -11,15 +11,15 @@
 </head>
 <body><main>
 <div id="gate" class="disco center"></div>
-<div id="app" hidden><div id="profile"></div>
+<div id="app" class="disco" hidden><div id="profile"></div>
 <h1>✏️ File Edit</h1><a href="index.html">← Portal</a>
 <p><a href="upload.html">📤 Nayi file upload</a></p><div id="list"></div><input id="pick" type="file" hidden></div></main>
-<script src="files-common.js"></script>
+<script src="files-common.js?v=3"></script>
 <script>
 let items = {}, target;
 adminOnly(() => db.ref('files_meta').on('value', s => {
   items = s.val() || {};
-  $('list').innerHTML = Object.entries(items).reverse().map(([k, f]) => `<div class="card"><b>${esc(f.name)}</b><br><small>${size(f.size)}</small><br><button data-a="name" data-k="${k}">Naam badlein</button><button data-a="file" data-k="${k}">File badlein</button><button data-a="del" data-k="${k}">Delete</button></div>`).join('') || '<p>Koi file nahi</p>';
+  $('list').innerHTML = Object.entries(items).reverse().map(([k, f]) => `<div class="card neon"><b>📄 ${esc(f.name)}</b><br><small>${size(f.size)}</small><br><button data-a="name" data-k="${k}">✏️ Naam</button><button data-a="file" data-k="${k}">🔄 File</button><button data-a="del" data-k="${k}">🗑️ Delete</button></div>`).join('') || '<p>Koi file nahi</p>';
 }));
 const fail = () => alert('Kaam nahi hua');
 $('list').onclick = e => {

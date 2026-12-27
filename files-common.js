@@ -19,7 +19,7 @@ function adminOnly(start) {
       <figure><img class="face" id="mine" alt="Aapki photo" hidden><div class="face empty" id="empty">?</div><figcaption>Aapki photo</figcaption></figure></div>
       <div id="choose"><label class="btn">🤳 Selfie lein<input type="file" accept="image/*" capture="user" hidden></label>
         <label class="btn">🖼️ File se chunein<input type="file" accept="image/*" hidden></label>
-        <p>Photo ek hi baar save hogi, baad mein badlegi nahi.</p>
+        <p>Photo ek hi baar lagani hai. Ye sirf isi phone mein save hogi.</p>
         <button id="send" class="main wide" disabled>Submit karein</button></div>
       <button id="next" class="main wide" hidden>Aage badhein</button></div>
     <div id="s-cap" hidden><h2>Captcha bharein</h2>
@@ -30,7 +30,9 @@ function adminOnly(start) {
   const say = t => $('gmsg').textContent = t;
   const step = id => ['s-login', 's-photo', 's-cap'].forEach(x => $(x).hidden = x !== id);
   let code = '', photo = '', started = false;
-  const ref = () => db.ref('admin_profile/photo');
+  // Photo sirf isi phone/browser mein rehti hai, Firebase mein nahi
+  const KEY = 'kj-photo';
+  const load = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const captcha = () => {
     const set = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = $('cimg').getContext('2d');
     const rnd = n => Math.floor(Math.random() * n);
@@ -54,16 +56,12 @@ function adminOnly(start) {
     gate.hidden = true; $('app').hidden = false;
     if (!started) { started = true; start(); }
   };
-  auth.onAuthStateChanged(async u => {
-    gate.hidden = false; $('app').hidden = true;
+  auth.onAuthStateChanged(u => {
+    gate.hidden = false; $('app').hidden = true; say('');
     if (!(u?.email === ADMIN && u.emailVerified)) return step('s-login');
-    say('Profile khul rahi hai…');
-    try {
-      const src = (await ref().get()).val();
-      say('');
-      if (src) { saved(src); if (sessionStorage.getItem('kj') === u.uid) open(); }
-      else { step('s-photo'); $('title').textContent = 'Apni photo lagayein'; }
-    } catch (e) { say('Profile nahi khuli. Internet aur Database Rules check karein.'); }
+    const src = load();
+    if (src) { saved(src); if (sessionStorage.getItem('kj') === u.uid) open(); }
+    else { step('s-photo'); $('title').textContent = 'Confirmation ke liye apni photo lagayein'; }
   });
   $('glogin').onclick = () => {
     say('');
@@ -89,12 +87,10 @@ function adminOnly(start) {
   $('send').onclick = () => { say(''); captcha(); step('s-cap'); };
   $('cnew').onclick = captcha;
   $('back').onclick = () => { say(''); step('s-photo'); };
-  $('save').onclick = async () => {
+  $('save').onclick = () => {
     if ($('cin').value.trim().toUpperCase() !== code) { captcha(); return say('Captcha galat tha. Naya code likhein.'); }
-    $('save').disabled = true; say('Save ho rahi hai…');
-    try { await ref().set(photo); say(''); saved(photo); }
-    catch (e) { say('Save nahi hui. Database Rules check karein.'); }
-    $('save').disabled = false;
+    try { localStorage.setItem(KEY, photo); say(''); saved(photo); }
+    catch (e) { say('Photo save nahi hui. Private/Incognito mode band karein.'); }
   };
   $('next').onclick = () => { sessionStorage.setItem('kj', auth.currentUser.uid); open(); };
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>📤 File Upload</title>
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css?v=3">
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
@@ -11,11 +11,11 @@
 </head>
 <body><main>
 <div id="gate" class="disco center"></div>
-<div id="app" hidden><div id="profile"></div>
+<div id="app" class="disco" hidden><div id="profile"></div>
 <h1>📤 File Upload</h1><a href="index.html">← Portal</a>
 <div class="card"><input id="files" type="file" multiple><button id="go">Upload</button><p id="msg">Har file 5 MB tak</p></div>
 <p><a href="pdf-edit.html">✏️ Files edit karein</a> • <a href="pdf.html">📚 Files dekhein</a></p></div></main>
-<script src="files-common.js"></script>
+<script src="files-common.js?v=3"></script>
 <script>
 adminOnly(() => {});
 $('go').onclick = async () => {

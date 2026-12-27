@@ -38,3 +38,11 @@ button:disabled{opacity:.5}
 .me{display:flex;align-items:center;gap:12px;padding:12px}.me img{width:64px;height:64px;border-radius:50%;object-fit:cover}
 .me div{flex:1;min-width:0;overflow-wrap:anywhere}.me b,.me small{display:block}.me button{margin:0;padding:8px 12px}
 @media(prefers-reduced-motion:reduce){.disco{animation:none}}
+#app.disco{padding:16px}
+#app h1{text-align:center;font-size:40px;background:linear-gradient(90deg,#ffb627,#ff4d8d,#9b5cff,#00d4ff,#ffb627) 0/300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:300%}}
+#app .card,#app .me{background:linear-gradient(#17123f,#17123f) padding-box,conic-gradient(from var(--a),#ff004c,#ffb627,#3dff8b,#00d4ff,#9b5cff,#ff004c) border-box;border:3px solid transparent;animation:spin 4s linear infinite;box-shadow:0 0 18px #00d4ff44}
+#app .card button{border-radius:99px;background:linear-gradient(90deg,#7b2ff7,#0891b2);border:0}
+#app .card button[data-a=del]{background:linear-gradient(90deg,#e11d48,#f97316)}
+#app input[type=file]{border-style:dashed;border-color:var(--gold)}
+@media(prefers-reduced-motion:reduce){#app h1,#app .card,#app .me{animation:none}}
