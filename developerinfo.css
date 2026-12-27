@@ -1,0 +1,15 @@
+.dev-id{display:flex;gap:18px;align-items:center}
+.snt-photo.big{width:92px;height:92px;cursor:default}
+.dev-id h2{margin:0 0 6px}
+.dev-id h3{margin:0 0 4px;color:#00f0ff;font-size:15px}
+.dev-about{margin:16px 0;padding:16px;background:#141d30;border:1px solid #22d3ee33;border-radius:18px;line-height:1.5;color:#cbd5e1}
+.snt-body h4{margin:22px 0 12px;color:#00f0ff;font-size:13px}
+.dev-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dev-card{padding:12px 14px;background:#263044;border:1px solid #38bdf840;border-radius:10px;font-size:12px;color:#94a3b8}
+.dev-card b{display:block;margin-top:6px;font-size:16px}
+.dev-card .g{color:#34d399}
+.dev-card .b{color:#60a5fa}
+.dev-special{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.dev-special b{margin:0;color:#f472b6;text-align:right}
+.dev-skills{display:flex;flex-wrap:wrap;gap:8px}
+.dev-skills span{padding:8px 12px;border:1px solid #00f0ff;border-radius:6px;background:#0e749040;font-size:12px;font-weight:700}
