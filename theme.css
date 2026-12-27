@@ -28,3 +28,13 @@ button:disabled{opacity:.5}
 .bar button,.bar a{margin:0}
 #viewer canvas,#viewer img,#viewer video{display:block;max-width:100%;margin:12px auto;border-radius:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.disco{margin-top:14px;padding:22px;border:6px solid transparent;border-radius:30px;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--a),#ff004c,#ffb627,#3dff8b,#00d4ff,#9b5cff,#ff004c) border-box;box-shadow:0 0 34px #9b5cff88;animation:spin 3s linear infinite}
+@keyframes spin{to{--a:360deg}}
+#gate{margin-top:12vh}
+.gbtn{width:150px;height:150px;margin:0;border:0;border-radius:36px;background:#fff}.gbtn img{width:90px;height:90px;vertical-align:middle}
+.pair{display:flex;gap:10px;justify-content:center}.pair figure{margin:0;flex:1;max-width:170px}
+.pair .face{width:100%;height:190px}.empty{display:grid;place-items:center;font-size:56px;color:var(--mute);border-style:dashed}
+.me{display:flex;align-items:center;gap:12px;padding:12px}.me img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.me div{flex:1;min-width:0;overflow-wrap:anywhere}.me b,.me small{display:block}.me button{margin:0;padding:8px 12px}
+@media(prefers-reduced-motion:reduce){.disco{animation:none}}
