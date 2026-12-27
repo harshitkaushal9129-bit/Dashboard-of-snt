@@ -2,7 +2,7 @@
   // Saare links yahin badlein
   const L = window.SNT_LINKS = [
     ['YouTube', 'https://youtube.com/@devil_king.01r?si=3QkN826bob8v7rWs', 'fab fa-youtube'],
-    ['Instagram', 'https://www.instagram.com/kaushalji.011', 'fab fa-instagram'],
+    ['Instagram', 'https://www.instagram.com/harshit_kumar_kaushal?avpt=N2FtM3R0NmFoZWRq', 'fab fa-instagram'],
     ['WhatsApp', 'https://wa.me/919129191898', 'fab fa-whatsapp'],
     ['Truecaller', 'https://www.truecaller.com/search/in/9129191898', 'fas fa-phone']
   ];
