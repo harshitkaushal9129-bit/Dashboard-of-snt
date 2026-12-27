@@ -10,6 +10,24 @@ const readFile = f => new Promise((ok, no) => { const r = new FileReader(); r.on
 const ADMIN = 'harshitkaushal9129@gmail.com';
 // Official Google logo, Google ke apne server se
 const GLOGO = 'https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg';
+// Chehra milaan: sab kuch phone ke andar hota hai, photo kahin nahi bheji jati
+const FACE = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/';
+const LIMIT = 0.5; // jitna kam, utni sakht jaanch
+let faceReady;
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+async function faces(src) {
+  const all = await faceapi.detectAllFaces(await loadImg(src), new faceapi.TinyFaceDetectorOptions({ inputSize: 416 })).withFaceLandmarks().withFaceDescriptors();
+  return all.map(f => f.descriptor);
+}
+function loadFace() {
+  return faceReady ||= (async () => {
+    await new Promise((ok, no) => { const s = document.createElement('script'); s.src = FACE + 'dist/face-api.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    await Promise.all(['tinyFaceDetector', 'faceLandmark68Net', 'faceRecognitionNet'].map(n => faceapi.nets[n].loadFromUri(FACE + 'model')));
+    const [ref] = await faces('kaushalji.png');
+    if (!ref) throw new Error('reference');
+    return ref;
+  })().catch(e => { faceReady = null; throw e; });
+}
 function adminOnly(start) {
   const gate = $('gate');
   gate.innerHTML = `
@@ -29,9 +47,9 @@ function adminOnly(start) {
     <p id="gmsg" role="status"></p>`;
   const say = t => $('gmsg').textContent = t;
   const step = id => ['s-login', 's-photo', 's-cap'].forEach(x => $(x).hidden = x !== id);
-  let code = '', photo = '', started = false;
+  let code = '', photo = '', started = false, turn = 0;
   // Photo sirf isi phone/browser mein rehti hai, Firebase mein nahi
-  const KEY = 'kj-photo';
+  const KEY = 'kj-photo-matched';
   const load = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const captcha = () => {
     const set = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = $('cimg').getContext('2d');
@@ -78,8 +96,16 @@ function adminOnly(start) {
       const k = Math.min(1, 600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
       c.width = img.width * k; c.height = img.height * k;
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      photo = c.toDataURL('image/jpeg', 0.85); URL.revokeObjectURL(url);
-      show(photo); $('send').disabled = false; say('');
+      const data = c.toDataURL('image/jpeg', 0.85); URL.revokeObjectURL(url);
+      const my = ++turn;
+      photo = ''; $('send').disabled = true; show(data); say('Chehra milaya ja raha hai…');
+      loadFace().then(async ref => {
+        const found = await faces(data);
+        if (my !== turn) return;
+        if (found.length !== 1) return say(found.length ? '❌ Photo mein sirf ek chehra hona chahiye.' : '❌ Chehra nahi dikha. Saaf roshni mein dobara lein.');
+        if (faceapi.euclideanDistance(ref, found[0]) > LIMIT) return say('❌ Photo match nahi hui. Aage nahi badh sakte.');
+        photo = data; $('send').disabled = false; say('✅ Photo match ho gayi. Submit karein.');
+      }).catch(() => { if (my === turn) say('Jaanch shuru nahi hui. Internet check karke photo dobara chunein.'); });
     };
     img.onerror = () => { URL.revokeObjectURL(url); say('Ye photo nahi khuli. Dusri chunein.'); };
     img.src = url; input.value = '';
