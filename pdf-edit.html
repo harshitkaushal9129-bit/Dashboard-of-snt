@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>✏️ File Edit</title>
+<style>
+body{margin:0;padding:16px;min-height:100vh;color:#fff;font-family:sans-serif;background:linear-gradient(135deg,#020617,#2e1065,#042f2e) fixed}
+main{max-width:640px;margin:auto} h1{text-shadow:0 0 12px #f0f;font-size:22px} a{color:#67e8f9}
+input,button{box-sizing:border-box;padding:12px;border-radius:12px;border:2px solid #22d3ee;background:#0f172a;color:#fff;font-size:14px}
+input{width:100%;margin-top:10px} button{margin:8px 6px 0 0;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#d946ef,#06b6d4);border:0}
+.card{margin-top:12px;padding:14px;border-radius:16px;background:#020617cc;border:1px solid #22d3ee88;box-shadow:0 0 14px #06b6d455;overflow-wrap:anywhere}
+#viewer{position:fixed;inset:0;background:#000;overflow:auto;padding:10px;z-index:10;text-align:center}
+#viewer canvas,#viewer img,#viewer video{max-width:100%;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+</head>
+<body><main>
+<h1>✏️ File Edit</h1><a href="index.html">← Portal</a>
+<div id="gate" class="card"><b>Admin Login</b><input id="gemail" type="email" placeholder="Admin Gmail"><input id="gpass" type="password" placeholder="Password"><button id="glogin">Login</button><p id="gmsg"></p></div>
+<div id="app" hidden><p><a href="upload.html">📤 Nayi file upload</a></p><div id="list"></div><input id="pick" type="file" hidden></div></main>
+<script src="files-common.js"></script>
+<script>
+let items = {}, target;
+adminOnly(() => db.ref('files_meta').on('value', s => {
+  items = s.val() || {};
+  $('list').innerHTML = Object.entries(items).reverse().map(([k, f]) => `<div class="card"><b>${esc(f.name)}</b><br><small>${size(f.size)}</small><br><button data-a="name" data-k="${k}">Naam badlein</button><button data-a="file" data-k="${k}">File badlein</button><button data-a="del" data-k="${k}">Delete</button></div>`).join('') || '<p>Koi file nahi</p>';
+}));
+const fail = () => alert('Kaam nahi hua');
+$('list').onclick = e => {
+  const { a, k } = e.target.dataset; if (!a) return;
+  if (a === 'name') { const n = prompt('Naya naam', items[k].name); if (n?.trim()) db.ref('files_meta/' + k + '/name').set(n.trim()).catch(fail); }
+  if (a === 'del' && confirm('Delete karein?')) db.ref().update({ ['files_meta/' + k]: null, ['files_data/' + k]: null }).catch(fail);
+  if (a === 'file') { target = k; $('pick').value = ''; $('pick').click(); }
+};
+$('pick').onchange = async () => {
+  const f = $('pick').files[0]; if (!f) return;
+  if (f.size > MAX) return alert('5 MB se badi file');
+  db.ref().update({ ['files_meta/' + target]: { name: f.name, type: f.type || 'application/octet-stream', size: f.size, time: Date.now() }, ['files_data/' + target]: await readFile(f) }).catch(fail);
+};
+</script></body></html>
