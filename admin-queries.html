@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="firebase-config.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>SNT Admin - Control Center</title>
@@ -71,14 +72,7 @@
         import { getDatabase, ref, onValue, get, set, push, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
         import { getStorage, ref as sRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyAOQtM_XYLqPgxMK1XBdfl0m7KoAseZRCA",
-            authDomain: "snt-computer-institute.firebaseapp.com",
-            projectId: "snt-computer-institute",
-            databaseURL: "https://snt-computer-institute-default-rtdb.firebaseio.com",
-            storageBucket: "snt-computer-institute.appspot.com",
-            appId: "1:117580784781:web:73ba19d2d008beb3a5eec4"
-        };
+        // config: firebase-config.js
 
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);

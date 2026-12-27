@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+<script src="firebase-config.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My PDF Vault - SNT Institute</title>
@@ -85,15 +86,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
 
     <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyAOQtM_XYLqPgxMK1XBdfl0m7KoAseZRCA",
-            authDomain: "snt-computer-institute.firebaseapp.com",
-            databaseURL: "https://snt-computer-institute-default-rtdb.firebaseio.com",
-            projectId: "snt-computer-institute",
-            storageBucket: "snt-computer-institute.firebasestorage.app",
-            messagingSenderId: "117580784781",
-            appId: "1:117580784781:web:73ba19d2d008beb3a5eec4"
-        };
+        // config: firebase-config.js
 
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="firebase-config.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>SNT Institute - Official Portal</title>
@@ -85,15 +86,35 @@
 </head>
 <body class="view-laptop" id="main-body">
     <div id="auth-container" class="flex flex-col items-center justify-center min-h-screen p-4">
-        <div class="glass p-10 rounded-[40px] w-full max-w-[md] shadow-2xl text-center border-t-4 border-sky-500">
-            <img src="./SNT.jpg" class="w-28 h-28 mx-auto rounded-full border-4 border-sky-500 mb-6 shadow-2xl animate-bounce" alt="SNT Logo">
-            <h2 class="text-3xl font-black text-white mb-2 tracking-tighter">SNT INSTITUTE</h2>
-            <p class="text-sky-400 text-[10px] mb-8 uppercase tracking-[0.4em] font-bold opacity-80">Official Student Portal</p>
-            <button onclick="loginWithGoogle()" class="w-full bg-white text-slate-900 p-4 rounded-2xl font-black flex items-center justify-center gap-3 hover:bg-slate-200 transition-all active:scale-95 shadow-lg">
-                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-6" alt="Google icon">LOGIN WITH GOOGLE
-            </button>
-        </div>
-    </div>
+<style>
+#auth-container{background:linear-gradient(120deg,#020617,#2e1065,#500724,#042f2e);background-size:400% 400%;animation:disco 10s ease infinite}
+@keyframes disco{50%{background-position:100% 50%}}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.neon{position:relative;width:100%;max-width:400px;padding:3px;border-radius:32px}
+.neon:before{content:"";position:absolute;inset:0;border-radius:32px;background:linear-gradient(90deg,#f0f,#0ff,#0f0,#ff0,#f0f);animation:hue 4s linear infinite;box-shadow:0 0 30px #f0f}
+.neon>div{position:relative;background:#020617ee;border-radius:30px;padding:24px;text-align:center}
+.neon input{width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;background:#0f172a;color:#fff;border:2px solid #22d3ee;outline:none}
+.neon input:focus{border-color:#f0f;box-shadow:0 0 14px #f0f}
+.neon button{width:100%;margin-top:12px;padding:12px;border-radius:14px;font-weight:900;color:#fff;background:linear-gradient(90deg,#d946ef,#06b6d4);box-shadow:0 0 16px #06b6d4}
+.neon a{display:block;margin-top:12px;color:#67e8f9;font-size:13px;cursor:pointer}
+</style>
+<div class="neon"><div>
+<img src="./SNT.jpg" class="w-20 h-20 mx-auto rounded-full border-4 border-sky-500 animate-bounce" alt="SNT Logo">
+<h2 class="text-2xl font-black text-white mt-2" style="text-shadow:0 0 12px #f0f">SNT INSTITUTE</h2>
+<input id="l-email" type="email" placeholder="Gmail ID">
+<input id="l-pass" type="password" placeholder="Password (kam se kam 6)">
+<input id="l-sid" placeholder="Student ID (SNT-XXXXX)">
+<input id="l-name" placeholder="Student ka naam">
+<input id="l-dob" type="date" aria-label="Date of birth">
+<canvas id="l-cap" width="200" height="50" class="mx-auto mt-3 rounded-lg cursor-pointer" onclick="newCaptcha()"></canvas>
+<input id="l-code" placeholder="Captcha likhein" autocomplete="off">
+<button onclick="doAuth('login')">⚡ LOGIN</button>
+<button onclick="doAuth('register')">✨ PEHLI BAAR? ACCOUNT BANAYEIN</button>
+<a onclick="resetPass()">Password bhool gaye / set karein</a>
+<a onclick="changeGmail()">Gmail change request</a>
+<input id="l-new" type="email" placeholder="Naya Gmail (sirf change request ke liye)">
+<p id="l-msg" class="text-yellow-300 text-sm font-bold mt-3"></p>
+</div></div></div>
     <div id="ai-assistant-ui" class="fixed bottom-24 right-6 z-[5000] flex flex-col items-center gap-3 hidden">
         <div id="ai-status-text" class="text-[9px] font-black text-sky-400 uppercase tracking-widest opacity-0 transition-opacity">Listening...</div>
         <div onclick="startAssistant()" id="ai-circle" class="w-14 h-14 bg-slate-900 border-2 border-sky-500 rounded-full flex items-center justify-center cursor-pointer overflow-hidden relative">
@@ -542,13 +563,12 @@
     </div>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
-        const firebaseConfig = { apiKey: "AIzaSyAOQtM_XYLqPgxMK1XBdfl0m7KoAseZRCA", authDomain: "snt-computer-institute.firebaseapp.com", projectId: "snt-computer-institute", databaseURL: "https://snt-computer-institute-default-rtdb.firebaseio.com", appId: "1:117580784781:web:73ba19d2d008beb3a5eec4" };
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getDatabase, ref, onValue, get, push } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+        // config: firebase-config.js
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getDatabase(app);
-        const provider = new GoogleAuthProvider();
 
         const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -563,8 +583,8 @@
             document.body.classList.add('light-mode');
             setTimeout(() => { const icon = document.querySelector('#theme-toggle i'); if(icon) icon.className = 'fas fa-sun'; }, 100);
         }
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
+        onAuthStateChanged(auth, async (user) => {
+            if (user && await allowed(user)) {
                 document.getElementById('auth-container').classList.add('hidden');
                 document.getElementById('dashboard').classList.remove('hidden');
                 document.getElementById('navbar').classList.remove('hidden');
@@ -690,7 +710,67 @@
                 document.querySelectorAll('.app-card').forEach(card => card.style.display = card.querySelector('p').innerText.toLowerCase().includes(term) ? 'flex' : 'none');
             });
         };
-        window.loginWithGoogle = async () => { try { await signInWithPopup(auth, provider); } catch (err) { console.error(err); } };
+        const $ = id => document.getElementById(id);
+        const msg = t => $('l-msg').innerText = t;
+        const val = id => $(id).value.trim();
+        const clean = t => String(t || '').trim().toUpperCase().replace(/\s+/g, ' ');
+        let captcha = '', pending = null;
+        window.newCaptcha = () => {
+            captcha = Array.from({length:5}, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('');
+            const c = $('l-cap').getContext('2d'); c.fillStyle = '#111827'; c.fillRect(0,0,200,50);
+            [...captcha].forEach((ch,i) => { c.font = 'bold 30px monospace'; c.fillStyle = `hsl(${i*72},100%,65%)`; c.fillText(ch, 20+i*34, 30+Math.random()*12); });
+            $('l-code').value = '';
+        };
+        newCaptcha();
+        const captchaOk = () => { const ok = val('l-code').toUpperCase() === captcha; if (!ok) msg('Captcha galat hai'); newCaptcha(); return ok; };
+        const dobSame = (saved, iso) => {
+            const [d, m, y] = String(saved || '').split('/'); const [iy, im, id] = iso.split('-').map(Number);
+            const mon = Number(m) || MONTHS.findIndex(x => x.toLowerCase().startsWith(String(m).slice(0,3).toLowerCase())) + 1;
+            return +y === iy && mon === im && +d === id;
+        };
+        window.doAuth = async mode => {
+            const email = val('l-email').toLowerCase(), pass = $('l-pass').value;
+            const info = { sid: val('l-sid'), name: val('l-name'), dob: val('l-dob') };
+            if (!email || !pass || !info.sid || !info.name || !info.dob) return msg('Sab details bharein');
+            if (!captchaOk()) return;
+            msg('Check ho raha hai...'); pending = info;
+            try {
+                if (mode === 'register') {
+                    const { user } = await createUserWithEmailAndPassword(auth, email, pass);
+                    await sendEmailVerification(user); await signOut(auth);
+                    msg('Gmail par verification link bheja gaya. Click karke LOGIN karein.');
+                } else await signInWithEmailAndPassword(auth, email, pass);
+            } catch (e) {
+                msg(e.code === 'auth/email-already-in-use' ? 'Account pehle se hai. "Password set karein" dabayein.' : 'Login nahi hua. Gmail/password check karein.');
+            }
+        };
+        async function allowed(user) {
+            const info = pending;
+            const fail = async t => { msg(t); await signOut(auth); return false; };
+            if (!user.emailVerified) {
+                if (!info) return fail('Pehle Gmail verify karein');
+                await sendEmailVerification(user).catch(() => {});
+                return fail('Gmail verify nahi hai. Inbox/Spam mein link dekhein.');
+            }
+            const snap = await get(ref(db, 'students'));
+            const st = Object.values(snap.val() || {}).find(x => clean(x.email) === clean(user.email));
+            if (!st) return fail('Ye Gmail institute ke record mein nahi hai');
+            if (info && (clean(st.studentId) !== clean(info.sid) || clean(st.name) !== clean(info.name) || !dobSame(st.dob, info.dob))) return fail('ID, naam ya DOB match nahi hua');
+            pending = null; return true;
+        }
+        window.resetPass = async () => {
+            if (!val('l-email')) return msg('Pehle Gmail likhein');
+            await sendPasswordResetEmail(auth, val('l-email')).catch(() => {});
+            msg('Account hoga to password link Gmail par aayega');
+        };
+        window.changeGmail = async () => {
+            if (!val('l-sid') || !val('l-name') || !val('l-dob') || !val('l-new')) return msg('Student ID, naam, DOB aur naya Gmail bharein');
+            if (!captchaOk()) return;
+            try {
+                await push(ref(db, 'emailChangeRequests'), { studentId: val('l-sid'), name: val('l-name'), dob: val('l-dob'), newEmail: val('l-new'), time: new Date().toISOString() });
+                msg('Request bhej di. Admin pehchaan check karke Gmail badlega.');
+            } catch (e) { msg('Request nahi gayi. Institute se sampark karein.'); }
+        };
         window.logout = () => signOut(auth).then(() => location.reload());
         window.switchTab = (tab, el) => {
             document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
