@@ -3,16 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>📚 PDF & Files</title>
-<style>
-body{margin:0;padding:16px;min-height:100vh;color:#fff;font-family:sans-serif;background:linear-gradient(135deg,#020617,#2e1065,#042f2e) fixed}
-main{max-width:640px;margin:auto} h1{text-shadow:0 0 12px #f0f;font-size:22px} a{color:#67e8f9}
-input,button{box-sizing:border-box;padding:12px;border-radius:12px;border:2px solid #22d3ee;background:#0f172a;color:#fff;font-size:14px}
-input{width:100%;margin-top:10px} button{margin:8px 6px 0 0;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#d946ef,#06b6d4);border:0}
-.card{margin-top:12px;padding:14px;border-radius:16px;background:#020617cc;border:1px solid #22d3ee88;box-shadow:0 0 14px #06b6d455;overflow-wrap:anywhere}
-#viewer{position:fixed;inset:0;background:#000;overflow:auto;padding:10px;z-index:10;text-align:center}
-#viewer canvas,#viewer img,#viewer video{max-width:100%;margin-top:10px}
-[hidden]{display:none!important}
-</style>
+<link rel="stylesheet" href="theme.css">
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
@@ -20,29 +11,42 @@ input{width:100%;margin-top:10px} button{margin:8px 6px 0 0;font-weight:700;curs
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body><main>
-<h1>📚 PDF & Files</h1><a href="index.html">← Portal</a>
-<input id="find" placeholder="File dhoondhein"><div id="list"></div></main>
-<div id="viewer" hidden><button id="close">✕ Band karein</button><div id="body"></div></div>
+<a href="index.html">← Portal</a>
+<h1>📚 SNT Library</h1><p id="count">Files aa rahi hain…</p>
+<input id="find" type="search" placeholder="🔍 File ka naam likhein" aria-label="File dhoondhein">
+<div class="chips" id="chips"></div><div id="list"></div></main>
+<div id="viewer" hidden><div class="bar"><button id="close">✕ Band karein</button><a id="dl" class="btn main" hidden>⬇️ Download</a></div><div id="body"></div></div>
 <script src="files-common.js"></script>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const all = {};
 let turn = 0, url;
+const KINDS = { PDF: '#ff7a7a', Photo: '#5ee6c5', Video: '#c49bff', Other: '#ffd166' };
+let pick = 'Sab';
+const kind = (p, f) => {
+  const t = (f.type || '') + ' ' + (f.name || f.title || '');
+  if (p === 'myPDFs' || /pdf/i.test(t)) return 'PDF';
+  if (p === 'myImages' || /image|\.(png|jpe?g|webp|gif)$/i.test(t)) return 'Photo';
+  return /video|audio|\.(mp4|mp3)$/i.test(t) ? 'Video' : 'Other';
+};
 const draw = () => {
   const q = $('find').value.toLowerCase();
-  $('list').innerHTML = Object.entries(all).flatMap(([path, o]) => Object.entries(o).reverse().map(([k, f]) => ({ path, k, name: f.name || f.title || 'File', size: f.size })))
-    .filter(f => f.name.toLowerCase().includes(q))
-    .map(f => `<div class="card"><b>${esc(f.name)}</b> <small>${size(f.size)}</small><br><button data-p="${f.path}" data-k="${f.k}">Kholein</button></div>`).join('') || '<p>Koi file nahi</p>';
+  const files = Object.entries(all).flatMap(([path, o]) => Object.entries(o).reverse().map(([k, f]) => ({ path, k, name: f.name || f.title || 'File', size: f.size, kind: kind(path, f) })));
+  const shown = files.filter(f => (pick === 'Sab' || f.kind === pick) && f.name.toLowerCase().includes(q));
+  $('count').textContent = files.length + ' files padhne ke liye';
+  $('chips').innerHTML = ['Sab', ...Object.keys(KINDS)].map(c => `<button data-c="${c}" aria-pressed="${c === pick}">${c}</button>`).join('');
+  $('list').innerHTML = shown.map(f => `<button class="file" data-p="${f.path}" data-k="${esc(f.k)}"><i style="--c:${KINDS[f.kind]}">${f.kind}</i><span>${esc(f.name)}<small>${size(f.size) || 'Kholne ke liye dabayein'}</small></span></button>`).join('') || '<p>Is naam ya type ki koi file nahi mili.</p>';
 };
+$('chips').onclick = e => { if (e.target.dataset.c) { pick = e.target.dataset.c; draw(); } };
 $('find').oninput = draw;
 auth.onAuthStateChanged(u => {
   if (!u) return $('list').innerHTML = '<p>Pehle <a href="index.html">login</a> karein</p>';
   ['files_meta', 'myPDFs', 'myImages'].forEach(p => db.ref(p).on('value', s => { all[p] = s.val() || {}; draw(); }));
 });
-const close = () => { turn++; $('viewer').hidden = true; $('body').innerHTML = ''; if (url) URL.revokeObjectURL(url); url = null; };
+const close = () => { turn++; $('viewer').hidden = true; $('body').innerHTML = ''; $('dl').hidden = true; if (url) URL.revokeObjectURL(url); url = null; };
 $('close').onclick = close;
 $('list').onclick = async e => {
-  const { p, k } = e.target.dataset; if (!p) return;
+  const { p, k } = e.target.closest('.file')?.dataset || {}; if (!p) return;
   close(); const my = turn, box = $('body');
   $('viewer').hidden = false; box.textContent = 'Khul raha hai...';
   try {
@@ -53,7 +57,7 @@ $('list').onclick = async e => {
     if (my !== turn) return;
     url = URL.createObjectURL(blob);
     const name = f.name || f.title || 'file', type = blob.type;
-    box.innerHTML = `<p><a href="${url}" download="${esc(name)}">⬇️ Download</a></p>`;
+    box.innerHTML = ''; Object.assign($('dl'), { href: url, download: name, hidden: false });
     const add = tag => { const el = document.createElement(tag); box.appendChild(el); return el; };
     if (type === 'application/pdf') {
       const doc = await pdfjsLib.getDocument({ data: await blob.arrayBuffer(), isEvalSupported: false }).promise;
