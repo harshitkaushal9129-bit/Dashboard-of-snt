@@ -1,147 +1,54 @@
-const CACHE_NAME = 'snt-institute-cache-v1';
+// SNT God Mode Service Worker
+const CACHE = 'dash-v3';
 
-// Jin assets ko offline pehle se save rakhna hai unki optimized list
-const ASSETS_TO_CACHE = [
-  './',
-  './index.html',
-  './SNT.jpg',
-  './manifest.json',
-  
-  // CDNs aur External CSS Stylesheets
-  'https://cdn.tailwindcss.com',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css',
-  'https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg',
-  
-  // HTML Core Sub-pages (Jo aapke system ka part hain)
-  './result-history.html',
-  './Query-box.html',
-  './Fee-history.html',
-  './ranking.html',
-  './notifications_view.html',
-  './admin-queries.html',
+self.addEventListener('install', () => self.skipWaiting());
 
-  // Firebase Modular Scripts Caching (Offline loading crash se bachne ke liye)
-  'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js',
-  'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js',
-  'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js'
-];
+self.addEventListener('activate', e => e.waitUntil(
+  caches.keys()
+    .then(keys => Promise.all(keys
+      .filter(k => k === 'snt-institute-cache-v1' || (k.startsWith('dash-') && k !== CACHE))
+      .map(k => caches.delete(k))))
+    .then(() => self.clients.claim())
+));
 
-// 1. Install Event: Static assets ko cache me store karna
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log('SNT Cache Opened & Pre-caching Assets...');
-      // cdn ke requests cors mode me fetch ho sakte hain, isliye handleAll fail na ho
-      return cache.addAll(ASSETS_TO_CACHE);
-    }).then(() => self.skipWaiting())
-  );
-});
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
 
-// 2. Activate Event: Purane caches ko clean karna
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
-            console.log('SNT Clearing Old Cache:', cache);
-            return caches.delete(cache);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
-  );
-});
+  const own = url.origin === location.origin;
+  // Version wali library files kabhi badalti nahi
+  const fixed = url.href.startsWith('https://www.gstatic.com/firebasejs/') ||
+    url.hostname === 'cdnjs.cloudflare.com' ||
+    (url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('@'));
+  const loose = ['cdn.tailwindcss.com', 'fonts.googleapis.com', 'fonts.gstatic.com'].includes(url.hostname);
+  if (!own && !fixed && !loose) return; // Firebase data ko haath nahi lagana
 
-// 3. Fetch Event: Offline Engine (Stale-While-Revalidate + Dynamic Cache fallback)
-self.addEventListener('fetch', (event) => {
-  // Real-time Database REST calls aur dynamic auth apis ko cache se bypass karein
-  if (
-    event.request.url.includes('firebaseio.com') || 
-    event.request.url.includes('googleapis.com/v1') ||
-    event.request.url.includes('identitytoolkit')
-  ) {
-    return;
-  }
-
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        // Background update check (Stale-While-Revalidate)
-        fetch(event.request).then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse));
-          }
-        }).catch(() => {/* Offline mode */});
-
-        return cachedResponse; // Instant response data from cache
-      }
-
-      // Agar data pre-cache me nahi hai, toh network fetch karein
-      return fetch(event.request).then((networkResponse) => {
-        // Bad responses ya opaque errors ko control karein (CORS requests bypass response check)
-        if (!networkResponse || networkResponse.status !== 200) {
-          return networkResponse;
-        }
-
-        // Naye dynamic assets (jaise user ki profile picture ya documents) cache me daalein
-        const responseToCache = networkResponse.clone();
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, responseToCache);
-        });
-
-        return networkResponse;
-      }).catch(() => {
-        // Fallback agar page navigation down ho jaye offline me
-        if (event.request.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
-      });
-    })
-  );
-});
-
-// 4. Push Notifications Handle karna (SNT Live Signals)
-self.addEventListener('push', (event) => {
-  let data = { title: 'SNT Official Update', body: 'New notification received.', url: './index.html' };
-  if (event.data) {
-    try {
-      data = event.data.json();
-    } catch (e) {
-      data.body = event.data.text();
+  const key = own ? url.origin + url.pathname : url.href;
+  const cached = caches.open(CACHE).then(c => c.match(key));
+  const network = fetch(req, own ? { cache: 'no-cache' } : undefined).then(res => {
+    if (res.ok || (loose && res.type === 'opaque')) {
+      const copy = res.clone();
+      e.waitUntil(caches.open(CACHE).then(c => c.put(key, copy)));
     }
-  }
+    return res;
+  });
+  e.waitUntil(network.catch(() => {}));
 
-  const options = {
-    body: data.body,
-    icon: './SNT.jpg',
-    badge: './SNT.jpg',
-    vibrate: [300, 100, 300],
-    data: { url: data.url || './index.html' }
-  };
-
-  event.waitUntil(
-    self.registration.showNotification(data.title, options)
-  );
+  e.respondWith((async () => {
+    const hit = await cached;
+    if (!own) return hit || network;
+    if (!hit) return network;
+    // Apni files: net pehle, 4 second se slow ho to cache
+    const slow = new Promise(r => setTimeout(() => r(hit), 4000));
+    return Promise.race([network.catch(() => hit), slow]);
+  })());
 });
 
-// Smart Notification Click Handling (Pehle se khule tab me open karega)
-self.addEventListener('notificationclick', (event) => {
-  event.notification.close();
-  const targetUrl = new URL(event.notification.data.url, self.location.origin).href;
-
-  event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
-      // Check karein agar portal ka koi tab pehle se open hai to use focus karein
-      for (let client of windowClients) {
-        if (client.url === targetUrl && 'focus' in client) {
-          return client.focus();
-        }
-      }
-      // Agar pehle se open nahi hai, to naya window kholein
-      if (clients.openWindow) {
-        return clients.openWindow(targetUrl);
-      }
-    })
-  );
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(clients.matchAll({ type: 'window' }).then(list => {
+    const open = list.find(c => c.url.startsWith(self.registration.scope));
+    return open ? open.focus() : clients.openWindow('./index.html');
+  }));
 });
