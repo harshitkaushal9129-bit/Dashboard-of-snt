@@ -6,15 +6,20 @@ const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};
 const size = n => n ? (n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.ceil(n / 1024) + ' KB') : '';
 const readFile = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(f); });
 
-// Sirf admin: Database mein admins/UID = true hona chahiye
+// Sirf yahi Gmail upload aur edit kar sakta hai
+const ADMIN = 'harshitkaushal9129@gmail.com';
 function adminOnly(start) {
   auth.onAuthStateChanged(async u => {
-    const ok = u && (await db.ref('admins/' + u.uid).get().catch(() => null))?.val() === true;
+    if (u) await u.reload().catch(() => {});
+    const mine = u?.email === ADMIN, ok = mine && auth.currentUser.emailVerified;
     $('gate').hidden = !!ok; $('app').hidden = !ok;
-    if (u && !ok) $('gmsg').textContent = 'Ye account admin nahi hai. UID: ' + u.uid;
-    if (ok) start();
+    if (ok) return start();
+    if (mine) { await u.sendEmailVerification().catch(() => {}); $('gmsg').textContent = 'Gmail par verification link dekhein (Spam bhi), phir dobara Login karein.'; }
+    else if (u) $('gmsg').textContent = 'Is Gmail ko upload ki ijazat nahi hai.';
   });
-  $('glogin').onclick = () => auth.signOut()
-    .then(() => auth.signInWithEmailAndPassword($('gemail').value.trim(), $('gpass').value))
-    .catch(() => $('gmsg').textContent = 'Login nahi hua');
+  $('glogin').onclick = () => {
+    const email = $('gemail').value.trim().toLowerCase(), pass = $('gpass').value;
+    if (email !== ADMIN) return $('gmsg').textContent = 'Is Gmail ko upload ki ijazat nahi hai.';
+    auth.signOut().then(() => auth.signInWithEmailAndPassword(email, pass)).catch(() => $('gmsg').textContent = 'Login nahi hua');
+  };
 }
