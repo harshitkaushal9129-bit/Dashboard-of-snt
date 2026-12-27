@@ -27,3 +27,36 @@
   m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) close(); });
   $('sntPhoto').addEventListener('click', () => { if (window.openDevInfo) { close(); openDevInfo(); } });
 })();
+
+// Quick Actions menu
+(() => {
+  let installEvent = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; });
+  const items = [['app', '⚡ App Info'], ['dev', '💻 Developer Info'], ['install', '📲 Install App'], ['share', '🔗 Share Portal']];
+  document.body.insertAdjacentHTML('beforeend', `<div class="snt-modal" id="sntQuick" role="dialog" aria-modal="true"><div class="snt-box snt-small">
+    <div class="snt-head"><b>📌 QUICK ACTIONS</b><button type="button" data-close aria-label="Close">✕</button></div>
+    <div class="snt-body">${items.map(([a, t]) => `<button type="button" class="snt-act" data-act="${a}">${t}</button>`).join('')}</div></div></div>`);
+  const m = document.getElementById('sntQuick'), close = () => m.classList.remove('open');
+  window.openQuickActions = () => m.classList.add('open');
+  const actions = {
+    app: () => window.openAppInfo?.(),
+    dev: () => window.openDevInfo?.(),
+    install: async () => {
+      if (matchMedia('(display-mode: standalone)').matches) return alert('App pehle se install hai.');
+      if (!installEvent) return alert('Browser menu (⋮) mein "Install app" ya "Add to Home screen" dabayein.');
+      installEvent.prompt(); await installEvent.userChoice; installEvent = null;
+    },
+    share: async () => {
+      const url = new URL('index.html', location.href).href;
+      try {
+        if (navigator.share) await navigator.share({ title: 'SNT Institute Portal', text: 'SNT Institute ka student portal dekhein', url });
+        else { await navigator.clipboard.writeText(url); alert('Link copy ho gaya'); }
+      } catch (e) { if (e.name !== 'AbortError') alert('Share nahi hua: ' + url); }
+    }
+  };
+  m.addEventListener('click', e => {
+    if (e.target === m || e.target.closest('[data-close]')) return close();
+    const b = e.target.closest('[data-act]');
+    if (b) { close(); actions[b.dataset.act](); }
+  });
+})();

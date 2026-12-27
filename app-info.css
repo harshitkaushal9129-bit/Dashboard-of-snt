@@ -14,3 +14,6 @@
 .snt-links{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
 .snt-links a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 2px;border-radius:16px;background:#263044;border:1px solid #ffffff1f;color:#fff;text-decoration:none;font-size:11px;font-weight:700}
 .snt-links i{font-size:24px}
+.snt-box.snt-small{max-width:420px}
+.snt-act{display:block;width:100%;margin-top:12px;padding:16px 20px;text-align:left;color:#fff;background:#243850;border:1px solid #38bdf855;border-radius:14px;font:700 15px Orbitron,sans-serif;cursor:pointer}
+.snt-act:first-child{margin-top:0}
