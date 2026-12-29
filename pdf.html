@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -5,153 +6,619 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111827">
 <title>📚 PDF & Files | SNT Library</title>
+
 <link rel="stylesheet" href="theme.css">
+
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<style>
+#viewer {
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ background:#0b0920;
+ overflow:auto;
+ color:white;
+}
+#viewer[hidden] {display:none}
+.bar {
+ position:sticky;
+ top:0;
+ z-index:5;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:14px;
+ background:#171335;
+ border-bottom:1px solid #393064;
+}
+.bar button,.bar a {
+ border:1px solid #554b91;
+ background:#211b4a;
+ color:white;
+ padding:13px 20px;
+ border-radius:14px;
+ font-weight:bold;
+ text-decoration:none;
+ cursor:pointer;
+}
+#body {
+ padding:12px;
+ text-align:center;
+}
+#body canvas {
+ display:block;
+ max-width:100%;
+ height:auto;
+ margin:12px auto;
+ background:white;
+ border-radius:5px;
+}
+#body img,#body video {
+ max-width:100%;
+ max-height:85vh;
+}
+#body iframe {
+ width:100%;
+ height:85vh;
+ border:0;
+ background:white;
+ border-radius:8px;
+}
+#body audio {width:100%;margin-top:20px}
+.file {
+ display:flex;
+ align-items:center;
+ gap:14px;
+ width:100%;
+ padding:15px;
+ margin:8px 0;
+ border-radius:14px;
+ border:1px solid #37315f;
+ background:#191633;
+ color:white;
+ text-align:left;
+ cursor:pointer;
+}
+.file i {
+ font-style:normal;
+ color:var(--c);
+ font-weight:bold;
+ min-width:55px;
+}
+.file span {overflow-wrap:anywhere}
+.file small {
+ display:block;
+ opacity:.65;
+ margin-top:5px;
+}
+.chips {
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin:15px 0;
+}
+.chips button {
+ padding:9px 15px;
+ border-radius:20px;
+ border:1px solid #554b91;
+ background:#171335;
+ color:white;
+}
+.chips button[aria-pressed="true"] {
+ background:#6547d8;
+}
+#find {
+ width:100%;
+ box-sizing:border-box;
+ padding:14px;
+ border-radius:12px;
+ border:1px solid #554b91;
+ background:#171335;
+ color:white;
+}
+</style>
 </head>
+
 <body>
+
 <main>
 <a href="index.html">← Portal</a>
+
 <h1>📚 SNT Library</h1>
-<p id="count">Files aa rahi hain…</p>
-<input id="find" type="search" placeholder="🔍 File ka naam likhein" aria-label="File dhoondhein">
+
+<p id="count">Files aa rahi hain...</p>
+
+<input
+ id="find"
+ type="search"
+ placeholder="🔍 File ka naam likhein"
+ aria-label="File dhoondhein"
+>
+
 <div class="chips" id="chips"></div>
+
 <div id="list"></div>
 </main>
 
 <div id="viewer" hidden>
-<div class="bar">
-<button id="close">✕ Band karein</button>
-<a id="dl" class="btn main" hidden>⬇️ Download</a>
-</div>
-<div id="body"></div>
+
+ <div class="bar">
+
+  <button id="close">✕ Band karein</button>
+
+  <a id="dl" hidden>⬇️ Download</a>
+
+ </div>
+
+ <div id="body"></div>
+
 </div>
 
 <script src="files-common.js"></script>
+
 <script>
+
 pdfjsLib.GlobalWorkerOptions.workerSrc =
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-const KINDS = { PDF: '#ff7a7a', Photo: '#5ee6c5', Video: '#c49bff', Other: '#ffd166' };
-const SHORT_FILE = { path: 'local', k: 'short.html', name: 'Short HTML', size: 0, kind: 'Other' };
+const $ = id => document.getElementById(id);
+
+const KINDS = {
+ PDF:'#ff7a7a',
+ Photo:'#5ee6c5',
+ Video:'#c49bff',
+ Other:'#ffd166'
+};
+
+const SHORT_FILE = {
+ path:'local',
+ k:'short.html',
+ name:'Short HTML',
+ size:0,
+ kind:'Other'
+};
+
 const all = {};
-let turn = 0, url = null, pick = 'Sab';
 
-const kind = (p, f) => {
-  const t = `${f.type || ''} ${f.name || f.title || ''}`;
-  if (p === 'myPDFs' || /pdf/i.test(t)) return 'PDF';
-  if (p === 'myImages' || /image|\.(png|jpe?g|webp|gif)$/i.test(t)) return 'Photo';
-  return /video|audio|\.(mp4|mp3)$/i.test(t) ? 'Video' : 'Other';
+let turn = 0;
+let objectUrls = [];
+let pick = 'Sab';
+
+function esc(value) {
+ return String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ })[c]);
+}
+
+function size(bytes) {
+ if (!bytes) return '';
+
+ const units = ['B','KB','MB','GB'];
+ let i = 0;
+ let n = Number(bytes);
+
+ while(n >= 1024 && i < 3) {
+  n /= 1024;
+  i++;
+ }
+
+ return n.toFixed(2)+' '+units[i];
+}
+
+function kind(path,f) {
+
+ const t =
+ `${f.type || ''} ${f.name || f.title || ''}`;
+
+ if(path === 'myPDFs' || /\.pdf$/i.test(t) ||
+    /application\/pdf/i.test(t)) return 'PDF';
+
+ if(path === 'myImages' ||
+    /image|\.(png|jpe?g|webp|gif)$/i.test(t)) return 'Photo';
+
+ if(/video|audio|\.(mp4|mp3)$/i.test(t))
+ return 'Video';
+
+ return 'Other';
+}
+
+function setDl(href,name) {
+
+ const a = $('dl');
+
+ a.href = href;
+ a.download = name;
+ a.hidden = false;
+}
+
+function draw() {
+
+ const q = $('find').value.toLowerCase();
+
+ const files = [
+
+  ...Object.entries(all).flatMap(([path,o]) =>
+
+   Object.entries(o).reverse().map(([k,f]) => ({
+    path,
+    k,
+    name:f.name || f.title || 'File',
+    size:f.size,
+    kind:kind(path,f)
+   }))
+
+  ),
+
+  SHORT_FILE
+
+ ];
+
+ const shown = files.filter(f =>
+
+  (pick === 'Sab' || f.kind === pick) &&
+  f.name.toLowerCase().includes(q)
+
+ );
+
+ $('count').textContent =
+ `${files.length} files padhne ke liye`;
+
+ $('chips').innerHTML =
+ ['Sab',...Object.keys(KINDS)].map(c =>
+
+  `<button data-c="${c}"
+   aria-pressed="${c === pick}">
+   ${c}
+   </button>`
+
+ ).join('');
+
+ $('list').innerHTML = shown.map(f =>
+
+  `<button class="file"
+   data-p="${esc(f.path)}"
+   data-k="${esc(f.k)}">
+
+   <i style="--c:${KINDS[f.kind]}">
+   ${f.kind}
+   </i>
+
+   <span>
+   ${esc(f.name)}
+   <small>${size(f.size) || 'Kholne ke liye dabayein'}</small>
+   </span>
+
+   </button>`
+
+ ).join('') || '<p>Koi file nahi mili.</p>';
+
+}
+
+$('chips').onclick = e => {
+
+ if(e.target.dataset.c) {
+  pick = e.target.dataset.c;
+  draw();
+ }
+
 };
 
-const setDl = (href, name) => Object.assign($('dl'), { href, download: name, hidden: false });
-
-const draw = () => {
-  const q = $('find').value.toLowerCase();
-  const files = [
-    ...Object.entries(all).flatMap(([path, o]) =>
-      Object.entries(o).reverse().map(([k, f]) => ({
-        path, k, name: f.name || f.title || 'File', size: f.size, kind: kind(path, f)
-      }))
-    ),
-    SHORT_FILE
-  ];
-  const shown = files.filter(f => (pick === 'Sab' || f.kind === pick) && f.name.toLowerCase().includes(q));
-
-  $('count').textContent = `${files.length} files padhne ke liye`;
-  $('chips').innerHTML = ['Sab', ...Object.keys(KINDS)]
-    .map(c => `<button data-c="${c}" aria-pressed="${c === pick}">${c}</button>`).join('');
-  $('list').innerHTML = shown.map(f =>
-    `<button class="file" data-p="${f.path}" data-k="${esc(f.k)}">` +
-    `<i style="--c:${KINDS[f.kind]}">${f.kind}</i>` +
-    `<span>${esc(f.name)}<small>${size(f.size) || 'Kholne ke liye dabayein'}</small></span></button>`
-  ).join('') || '<p>Is naam ya type ki koi file nahi mili.</p>';
-};
-
-$('chips').onclick = e => e.target.dataset.c && (pick = e.target.dataset.c, draw());
 $('find').oninput = draw;
 
+
+// FIREBASE AUTH + DATABASE
+
 auth.onAuthStateChanged(u => {
-  if (!u) return void ($('list').innerHTML = '<p>Pehle <a href="index.html">login</a> karein</p>');
-  ['files_meta', 'myPDFs', 'myImages'].forEach(p =>
-    db.ref(p).on('value', s => (all[p] = s.val() || {}, draw()))
-  );
+
+ if(!u) {
+
+  $('list').innerHTML =
+  '<p>Pehle <a href="index.html">login</a> karein.</p>';
+
+  return;
+
+ }
+
+ ['files_meta','myPDFs','myImages'].forEach(path => {
+
+  db.ref(path).on('value', snapshot => {
+
+   all[path] = snapshot.val() || {};
+
+   draw();
+
+  }, error => {
+
+   console.error(path,error);
+
+   $('count').textContent =
+   'Database connection error';
+
+  });
+
+ });
+
 });
 
-const close = () => {
-  turn++;
-  $('viewer').hidden = true;
-  $('body').innerHTML = '';
-  $('dl').hidden = true;
-  url && URL.revokeObjectURL(url);
-  url = null;
-};
+
+// VIEWER CLOSE
+
+function close() {
+
+ turn++;
+
+ $('viewer').hidden = true;
+
+ $('body').innerHTML = '';
+
+ $('dl').hidden = true;
+
+ objectUrls.forEach(u => URL.revokeObjectURL(u));
+
+ objectUrls = [];
+
+}
+
 $('close').onclick = close;
 
+
+// OBJECT URL
+
+function makeURL(blob) {
+
+ const u = URL.createObjectURL(blob);
+
+ objectUrls.push(u);
+
+ return u;
+
+}
+
+
+// FILE OPEN
+
 $('list').onclick = async e => {
-  const { p, k } = e.target.closest('.file')?.dataset || {};
-  if (!p) return;
-  close();
-  const my = turn, box = $('body');
-  $('viewer').hidden = false;
-  box.textContent = 'Khul raha hai...';
 
-  try {
-    let blob, name;
-    if (p === 'local' && k === 'short.html') {
-      const res = await fetch('./short.html');
-      if (!res.ok) throw new Error('Short HTML not found');
-      const html = await res.text();
-      if (my !== turn) return;
-      const frame = Object.assign(document.createElement('iframe'), {
-        srcdoc: html,
-        style: 'width:100%;height:85vh;border:0;background:white;'
-      });
-      box.replaceChildren(frame);
-      blob = new Blob([html], { type: 'text/html' });
-      name = 'short.html';
-    } else {
-      const f = all[p][k];
-      let data = p === 'files_meta'
-        ? (await db.ref('files_data/' + k).get()).val()
-        : (f.data || f.pdf || f.image || f.url);
-      if (!data) throw new Error('File data missing');
-      if (!/^(data:|https:|blob:)/.test(data)) data = 'data:application/pdf;base64,' + data;
-      blob = await (await fetch(data)).blob();
-      if (my !== turn) return;
-      name = f.name || f.title || 'file';
-      box.innerHTML = '';
+ const item = e.target.closest('.file');
 
-      const add = tag => box.appendChild(document.createElement(tag));
-      if (blob.type === 'application/pdf') {
-        const doc = await pdfjsLib.getDocument({ data: await blob.arrayBuffer(), isEvalSupported: false }).promise;
-        for (let i = 1; i <= doc.numPages && my === turn; i++) {
-          const page = await doc.getPage(i);
-          const v = page.getViewport({ scale: 1.6 });
-          const c = add('canvas');
-          c.width = v.width; c.height = v.height;
-          await page.render({ canvasContext: c.getContext('2d'), viewport: v }).promise;
-        }
-      } else if (blob.type.startsWith('image/')) {
-        add('img').src = URL.createObjectURL(blob);
-        url = box.lastChild.src;
-      } else if (/^(video|audio)\//.test(blob.type)) {
-        Object.assign(add(blob.type.startsWith('video/') ? 'video' : 'audio'), { src: URL.createObjectURL(blob), controls: true });
-        url = box.lastChild.src;
-      } else {
-        add('p').textContent = 'Ye file yahan nahi khulti, Download karein.';
-      }
+ if(!item) return;
+
+ const {p,k} = {
+  p:item.dataset.p,
+  k:item.dataset.k
+ };
+
+ close();
+
+ const my = turn;
+
+ const box = $('body');
+
+ $('viewer').hidden = false;
+
+ box.textContent = 'Khul raha hai...';
+
+ try {
+
+  // SHORT HTML DIRECT OPEN
+  // fetch() ki jagah direct iframe src use kiya hai.
+
+  if(p === 'local' && k === 'short.html') {
+
+   const frame = document.createElement('iframe');
+
+   frame.src = './short.html';
+
+   frame.title = 'Short HTML';
+
+   frame.onload = () => {
+
+    if(my !== turn) return;
+
+    box.style.background = '#fff';
+
+   };
+
+   frame.onerror = () => {
+
+    if(my === turn) {
+
+     box.textContent =
+     'short.html load nahi hui. File ka naam aur project folder check karein.';
+
     }
-    url = url || URL.createObjectURL(blob);
-    setDl(url, name);
-  } catch (err) {
-    console.error(err);
-    if (my === turn) box.textContent = 'File nahi khuli. Internet check karein.';
+
+   };
+
+   box.replaceChildren(frame);
+
+   setDl('./short.html','short.html');
+
+   return;
+
   }
+
+
+  // FIREBASE FILE
+
+  const f = all[p]?.[k];
+
+  if(!f) throw new Error('Database record not found');
+
+  let data;
+
+  if(p === 'files_meta') {
+
+   const snap = await db.ref('files_data/'+k).get();
+
+   data = snap.val();
+
+  } else {
+
+   data = f.data || f.pdf || f.image || f.url;
+
+  }
+
+  if(my !== turn) return;
+
+  if(!data) throw new Error('File data missing');
+
+
+  let blob;
+
+  if(data instanceof Blob) {
+
+   blob = data;
+
+  } else if(typeof data === 'string') {
+
+   if(/^https?:\/\//i.test(data) ||
+      /^blob:/i.test(data)) {
+
+    const response = await fetch(data);
+
+    if(!response.ok) {
+     throw new Error('Download failed: '+response.status);
+    }
+
+    blob = await response.blob();
+
+   } else if(/^data:/i.test(data)) {
+
+    const response = await fetch(data);
+
+    blob = await response.blob();
+
+   } else {
+
+    const mime = f.type ||
+    (p === 'myPDFs'
+     ? 'application/pdf'
+     : p === 'myImages'
+     ? 'image/jpeg'
+     : 'application/octet-stream');
+
+    const raw = atob(data.replace(/\s/g,''));
+
+    const bytes = new Uint8Array(raw.length);
+
+    for(let i=0;i<raw.length;i++) {
+     bytes[i] = raw.charCodeAt(i);
+    }
+
+    blob = new Blob([bytes],{type:mime});
+
+   }
+
+  } else {
+
+   throw new Error('Unsupported file data');
+
+  }
+
+  if(my !== turn) return;
+
+  const name = f.name || f.title || 'file';
+
+  const href = makeURL(blob);
+
+  box.innerHTML = '';
+
+  if(blob.type === 'application/pdf' ||
+     /\.pdf$/i.test(name)) {
+
+   const doc = await pdfjsLib.getDocument({
+    data:await blob.arrayBuffer(),
+    isEvalSupported:false
+   }).promise;
+
+   for(let i=1;i<=doc.numPages;i++) {
+
+    if(my !== turn) return;
+
+    const page = await doc.getPage(i);
+
+    const viewport = page.getViewport({scale:1.5});
+
+    const canvas = document.createElement('canvas');
+
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+
+    box.appendChild(canvas);
+
+    await page.render({
+     canvasContext:canvas.getContext('2d'),
+     viewport
+    }).promise;
+
+   }
+
+  } else if(blob.type.startsWith('image/')) {
+
+   const img = document.createElement('img');
+
+   img.src = href;
+
+   box.appendChild(img);
+
+  } else if(blob.type.startsWith('video/')) {
+
+   const video = document.createElement('video');
+
+   video.src = href;
+   video.controls = true;
+   video.playsInline = true;
+
+   box.appendChild(video);
+
+  } else if(blob.type.startsWith('audio/')) {
+
+   const audio = document.createElement('audio');
+
+   audio.src = href;
+   audio.controls = true;
+
+   box.appendChild(audio);
+
+  } else {
+
+   box.textContent =
+   'Ye file preview mein support nahi hoti. Download karein.';
+
+  }
+
+  if(my === turn) setDl(href,name);
+
+ } catch(err) {
+
+  console.error('SNT Library Error:',err);
+
+  if(my === turn) {
+
+   box.textContent =
+   'File nahi khuli: '+(err.message || 'Unknown error');
+
+  }
+
+ }
+
 };
+
+draw();
+
 </script>
+
 </body>
 </html>
