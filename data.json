@@ -1,0 +1,2003 @@
+{
+ "MS Word": [
+  [
+   "Ctrl+N",
+   "New document"
+  ],
+  [
+   "Ctrl+O",
+   "Open"
+  ],
+  [
+   "Ctrl+S",
+   "Save"
+  ],
+  [
+   "F12",
+   "Save As"
+  ],
+  [
+   "Ctrl+P",
+   "Print"
+  ],
+  [
+   "Ctrl+W",
+   "Document band"
+  ],
+  [
+   "Alt+F4",
+   "Word band"
+  ],
+  [
+   "Ctrl+C",
+   "Copy"
+  ],
+  [
+   "Ctrl+X",
+   "Cut"
+  ],
+  [
+   "Ctrl+V",
+   "Paste"
+  ],
+  [
+   "Ctrl+Alt+V",
+   "Paste Special"
+  ],
+  [
+   "Ctrl+Z",
+   "Undo"
+  ],
+  [
+   "Ctrl+Y",
+   "Redo / repeat"
+  ],
+  [
+   "Ctrl+A",
+   "Select all"
+  ],
+  [
+   "Ctrl+F",
+   "Find"
+  ],
+  [
+   "Ctrl+H",
+   "Replace"
+  ],
+  [
+   "Ctrl+G",
+   "Go To"
+  ],
+  [
+   "Ctrl+B",
+   "Bold"
+  ],
+  [
+   "Ctrl+I",
+   "Italic"
+  ],
+  [
+   "Ctrl+U",
+   "Underline"
+  ],
+  [
+   "Ctrl+Shift+D",
+   "Double underline"
+  ],
+  [
+   "Ctrl+Shift+W",
+   "Sirf words underline"
+  ],
+  [
+   "Ctrl+Shift+A",
+   "All caps"
+  ],
+  [
+   "Ctrl+Shift+K",
+   "Small caps"
+  ],
+  [
+   "Shift+F3",
+   "Case badlein"
+  ],
+  [
+   "Ctrl+=",
+   "Subscript"
+  ],
+  [
+   "Ctrl+Shift++",
+   "Superscript"
+  ],
+  [
+   "Ctrl+D",
+   "Font dialog"
+  ],
+  [
+   "Ctrl+Shift+F",
+   "Font box"
+  ],
+  [
+   "Ctrl+Shift+P",
+   "Font size box"
+  ],
+  [
+   "Ctrl+Shift+>",
+   "Font bada"
+  ],
+  [
+   "Ctrl+Shift+<",
+   "Font chhota"
+  ],
+  [
+   "Ctrl+]",
+   "Size 1 point badhayein"
+  ],
+  [
+   "Ctrl+[",
+   "Size 1 point ghatayein"
+  ],
+  [
+   "Ctrl+Space",
+   "Character formatting hatayein"
+  ],
+  [
+   "Ctrl+Q",
+   "Paragraph formatting hatayein"
+  ],
+  [
+   "Ctrl+Shift+C",
+   "Format copy"
+  ],
+  [
+   "Ctrl+Shift+V",
+   "Format paste"
+  ],
+  [
+   "Ctrl+L",
+   "Left align"
+  ],
+  [
+   "Ctrl+E",
+   "Center"
+  ],
+  [
+   "Ctrl+R",
+   "Right align"
+  ],
+  [
+   "Ctrl+J",
+   "Justify"
+  ],
+  [
+   "Ctrl+M",
+   "Indent badhayein"
+  ],
+  [
+   "Ctrl+Shift+M",
+   "Indent ghatayein"
+  ],
+  [
+   "Ctrl+T",
+   "Hanging indent"
+  ],
+  [
+   "Ctrl+Shift+T",
+   "Hanging indent kam"
+  ],
+  [
+   "Ctrl+1",
+   "Single spacing"
+  ],
+  [
+   "Ctrl+2",
+   "Double spacing"
+  ],
+  [
+   "Ctrl+5",
+   "1.5 spacing"
+  ],
+  [
+   "Ctrl+0",
+   "Paragraph ke upar space on/off"
+  ],
+  [
+   "Ctrl+Shift+N",
+   "Normal style"
+  ],
+  [
+   "Ctrl+Alt+1",
+   "Heading 1"
+  ],
+  [
+   "Ctrl+Alt+2",
+   "Heading 2"
+  ],
+  [
+   "Ctrl+Alt+3",
+   "Heading 3"
+  ],
+  [
+   "Ctrl+Shift+L",
+   "Bullet list style"
+  ],
+  [
+   "Ctrl+Shift+S",
+   "Apply Styles"
+  ],
+  [
+   "Ctrl+Alt+Shift+S",
+   "Styles pane"
+  ],
+  [
+   "Ctrl+Enter",
+   "Page break"
+  ],
+  [
+   "Shift+Enter",
+   "Line break"
+  ],
+  [
+   "Ctrl+Shift+Enter",
+   "Column break"
+  ],
+  [
+   "Ctrl+Shift+Space",
+   "Non-breaking space"
+  ],
+  [
+   "Ctrl+Shift+Hyphen",
+   "Non-breaking hyphen"
+  ],
+  [
+   "Ctrl+Hyphen",
+   "Optional hyphen"
+  ],
+  [
+   "Ctrl+K",
+   "Hyperlink"
+  ],
+  [
+   "Ctrl+Alt+F",
+   "Footnote"
+  ],
+  [
+   "Ctrl+Alt+D",
+   "Endnote"
+  ],
+  [
+   "Ctrl+Alt+M",
+   "Comment"
+  ],
+  [
+   "Ctrl+Shift+E",
+   "Track changes"
+  ],
+  [
+   "Ctrl+Shift+8",
+   "Formatting marks dikhayein"
+  ],
+  [
+   "Ctrl+F1",
+   "Ribbon chhupayein / dikhayein"
+  ],
+  [
+   "Ctrl+F2",
+   "Print preview"
+  ],
+  [
+   "F1",
+   "Help"
+  ],
+  [
+   "F4",
+   "Pichhla action dohrayein"
+  ],
+  [
+   "F5",
+   "Go To"
+  ],
+  [
+   "F7",
+   "Spelling check"
+  ],
+  [
+   "Shift+F7",
+   "Thesaurus"
+  ],
+  [
+   "F8",
+   "Selection extend mode"
+  ],
+  [
+   "Shift+F5",
+   "Pichhli edit jagah"
+  ],
+  [
+   "Ctrl+Alt+P",
+   "Print Layout view"
+  ],
+  [
+   "Ctrl+Alt+O",
+   "Outline view"
+  ],
+  [
+   "Ctrl+Alt+N",
+   "Draft view"
+  ],
+  [
+   "Ctrl+Alt+S",
+   "Window split"
+  ],
+  [
+   "Ctrl+Alt+C",
+   "Copyright symbol"
+  ],
+  [
+   "Ctrl+Alt+R",
+   "Registered symbol"
+  ],
+  [
+   "Ctrl+Alt+T",
+   "Trademark symbol"
+  ],
+  [
+   "Alt+Shift+D",
+   "Date insert"
+  ],
+  [
+   "Alt+Shift+T",
+   "Time insert"
+  ],
+  [
+   "Alt+Shift+P",
+   "Page number field"
+  ],
+  [
+   "Alt+",
+   "Equation insert"
+  ],
+  [
+   "Alt+X",
+   "Unicode code ko symbol banayein"
+  ],
+  [
+   "Ctrl+F9",
+   "Khali field"
+  ],
+  [
+   "F9",
+   "Field update"
+  ],
+  [
+   "Alt+F9",
+   "Field codes dikhayein"
+  ],
+  [
+   "Ctrl+Home",
+   "Document ki shuruaat"
+  ],
+  [
+   "Ctrl+End",
+   "Document ka ant"
+  ],
+  [
+   "Ctrl+Left",
+   "Pichhla word"
+  ],
+  [
+   "Ctrl+Right",
+   "Agla word"
+  ],
+  [
+   "Ctrl+Backspace",
+   "Pichhla word delete"
+  ],
+  [
+   "Ctrl+Delete",
+   "Agla word delete"
+  ],
+  [
+   "Ctrl+F6",
+   "Agla document window"
+  ]
+ ],
+ "MS PowerPoint": [
+  [
+   "Ctrl+N",
+   "New presentation"
+  ],
+  [
+   "Ctrl+O",
+   "Open"
+  ],
+  [
+   "Ctrl+S",
+   "Save"
+  ],
+  [
+   "F12",
+   "Save As"
+  ],
+  [
+   "Ctrl+P",
+   "Print"
+  ],
+  [
+   "Ctrl+W",
+   "Presentation band"
+  ],
+  [
+   "Alt+F4",
+   "PowerPoint band"
+  ],
+  [
+   "Ctrl+M",
+   "New slide"
+  ],
+  [
+   "Ctrl+D",
+   "Duplicate"
+  ],
+  [
+   "Ctrl+C",
+   "Copy"
+  ],
+  [
+   "Ctrl+X",
+   "Cut"
+  ],
+  [
+   "Ctrl+V",
+   "Paste"
+  ],
+  [
+   "Ctrl+Alt+V",
+   "Paste Special"
+  ],
+  [
+   "Ctrl+Shift+C",
+   "Format copy"
+  ],
+  [
+   "Ctrl+Shift+V",
+   "Format paste"
+  ],
+  [
+   "Ctrl+Z",
+   "Undo"
+  ],
+  [
+   "Ctrl+Y",
+   "Redo"
+  ],
+  [
+   "Ctrl+A",
+   "Select all"
+  ],
+  [
+   "Ctrl+F",
+   "Find"
+  ],
+  [
+   "Ctrl+H",
+   "Replace"
+  ],
+  [
+   "Ctrl+B",
+   "Bold"
+  ],
+  [
+   "Ctrl+I",
+   "Italic"
+  ],
+  [
+   "Ctrl+U",
+   "Underline"
+  ],
+  [
+   "Ctrl+T",
+   "Font dialog"
+  ],
+  [
+   "Ctrl+Shift+>",
+   "Font bada"
+  ],
+  [
+   "Ctrl+Shift+<",
+   "Font chhota"
+  ],
+  [
+   "Ctrl+Space",
+   "Formatting hatayein"
+  ],
+  [
+   "Shift+F3",
+   "Case badlein"
+  ],
+  [
+   "Ctrl+L",
+   "Left align"
+  ],
+  [
+   "Ctrl+E",
+   "Center"
+  ],
+  [
+   "Ctrl+R",
+   "Right align"
+  ],
+  [
+   "Ctrl+J",
+   "Justify"
+  ],
+  [
+   "Tab",
+   "Bullet level neeche"
+  ],
+  [
+   "Shift+Tab",
+   "Bullet level upar"
+  ],
+  [
+   "Shift+Enter",
+   "Nayi line"
+  ],
+  [
+   "Ctrl+Enter",
+   "Agla placeholder / nayi slide"
+  ],
+  [
+   "Ctrl+K",
+   "Hyperlink"
+  ],
+  [
+   "Alt+Shift+D",
+   "Date insert"
+  ],
+  [
+   "Alt+Shift+T",
+   "Time insert"
+  ],
+  [
+   "Ctrl+G",
+   "Group"
+  ],
+  [
+   "Ctrl+Shift+G",
+   "Ungroup"
+  ],
+  [
+   "Ctrl+Shift+J",
+   "Regroup"
+  ],
+  [
+   "Ctrl+Shift+]",
+   "Sabse aage layein"
+  ],
+  [
+   "Ctrl+Shift+[",
+   "Sabse peeche bhejein"
+  ],
+  [
+   "Ctrl+]",
+   "Ek level aage"
+  ],
+  [
+   "Ctrl+[",
+   "Ek level peeche"
+  ],
+  [
+   "Arrow keys",
+   "Object move"
+  ],
+  [
+   "Ctrl+Arrow",
+   "Object thoda sa move"
+  ],
+  [
+   "Shift+Arrow",
+   "Object resize"
+  ],
+  [
+   "Alt+Left",
+   "Object left ghumayein"
+  ],
+  [
+   "Alt+Right",
+   "Object right ghumayein"
+  ],
+  [
+   "Shift+drag",
+   "Seedhi line me move"
+  ],
+  [
+   "Ctrl+drag",
+   "Object ki copy"
+  ],
+  [
+   "Esc",
+   "Selection chhodein"
+  ],
+  [
+   "F2",
+   "Text / object select badlein"
+  ],
+  [
+   "F4",
+   "Pichhla action dohrayein"
+  ],
+  [
+   "F5",
+   "Shuru se slideshow"
+  ],
+  [
+   "Shift+F5",
+   "Current slide se show"
+  ],
+  [
+   "Alt+F5",
+   "Presenter view"
+  ],
+  [
+   "F6",
+   "Agla pane"
+  ],
+  [
+   "Shift+F6",
+   "Pichhla pane"
+  ],
+  [
+   "F7",
+   "Spelling check"
+  ],
+  [
+   "Shift+F7",
+   "Thesaurus"
+  ],
+  [
+   "F10",
+   "Ribbon key tips"
+  ],
+  [
+   "F1",
+   "Help"
+  ],
+  [
+   "Ctrl+F1",
+   "Ribbon chhupayein"
+  ],
+  [
+   "Ctrl+F2",
+   "Print preview"
+  ],
+  [
+   "Shift+F9",
+   "Grid on/off"
+  ],
+  [
+   "Alt+F9",
+   "Guides on/off"
+  ],
+  [
+   "Alt+F10",
+   "Selection pane"
+  ],
+  [
+   "Alt+F8",
+   "Macros"
+  ],
+  [
+   "Alt+F11",
+   "VBA editor"
+  ],
+  [
+   "Ctrl+Shift+Tab",
+   "Thumbnail / outline tab badlein"
+  ],
+  [
+   "Ctrl+F6",
+   "Agli presentation window"
+  ],
+  [
+   "Alt+Shift+Left",
+   "Outline me level upar"
+  ],
+  [
+   "Alt+Shift+Right",
+   "Outline me level neeche"
+  ],
+  [
+   "Alt+Shift+Up",
+   "Paragraph upar le jayein"
+  ],
+  [
+   "Alt+Shift+Down",
+   "Paragraph neeche le jayein"
+  ],
+  [
+   "Alt+Shift+1",
+   "Sirf titles (outline)"
+  ],
+  [
+   "Ctrl+Up",
+   "Slide ko upar le jayein (thumbnail)"
+  ],
+  [
+   "Ctrl+Down",
+   "Slide ko neeche le jayein (thumbnail)"
+  ],
+  [
+   "Ctrl+Shift+Up",
+   "Slide sabse upar"
+  ],
+  [
+   "Ctrl+Shift+Down",
+   "Slide sabse neeche"
+  ],
+  [
+   "N",
+   "Show: agli slide"
+  ],
+  [
+   "P",
+   "Show: pichhli slide"
+  ],
+  [
+   "Enter",
+   "Show: aage badhein"
+  ],
+  [
+   "Backspace",
+   "Show: peeche jayein"
+  ],
+  [
+   "Number+Enter",
+   "Show: us slide par"
+  ],
+  [
+   "Home",
+   "Show: pehli slide"
+  ],
+  [
+   "End",
+   "Show: aakhri slide"
+  ],
+  [
+   "B",
+   "Show: black screen"
+  ],
+  [
+   "W",
+   "Show: white screen"
+  ],
+  [
+   "S",
+   "Show: auto show rokein / chalayein"
+  ],
+  [
+   "Esc (show)",
+   "Slideshow khatam"
+  ],
+  [
+   "Ctrl+P (show)",
+   "Pen"
+  ],
+  [
+   "Ctrl+A (show)",
+   "Arrow pointer"
+  ],
+  [
+   "Ctrl+E (show)",
+   "Eraser"
+  ],
+  [
+   "Ctrl+L (show)",
+   "Laser pointer"
+  ],
+  [
+   "Ctrl+I (show)",
+   "Highlighter"
+  ],
+  [
+   "E (show)",
+   "Screen ki drawing mitayein"
+  ]
+ ],
+ "MS Excel": [
+  [
+   "Ctrl+N",
+   "New workbook"
+  ],
+  [
+   "Ctrl+O",
+   "Open"
+  ],
+  [
+   "Ctrl+S",
+   "Save"
+  ],
+  [
+   "F12",
+   "Save As"
+  ],
+  [
+   "Ctrl+P",
+   "Print"
+  ],
+  [
+   "Ctrl+W",
+   "Workbook band"
+  ],
+  [
+   "Alt+F4",
+   "Excel band"
+  ],
+  [
+   "Ctrl+C",
+   "Copy"
+  ],
+  [
+   "Ctrl+X",
+   "Cut"
+  ],
+  [
+   "Ctrl+V",
+   "Paste"
+  ],
+  [
+   "Ctrl+Alt+V",
+   "Paste Special"
+  ],
+  [
+   "Ctrl+Z",
+   "Undo"
+  ],
+  [
+   "Ctrl+Y",
+   "Redo"
+  ],
+  [
+   "Ctrl+A",
+   "Select all"
+  ],
+  [
+   "Ctrl+F",
+   "Find"
+  ],
+  [
+   "Ctrl+H",
+   "Replace"
+  ],
+  [
+   "Ctrl+G",
+   "Go To"
+  ],
+  [
+   "Ctrl+B",
+   "Bold"
+  ],
+  [
+   "Ctrl+I",
+   "Italic"
+  ],
+  [
+   "Ctrl+U",
+   "Underline"
+  ],
+  [
+   "Ctrl+5",
+   "Strikethrough"
+  ],
+  [
+   "Ctrl+1",
+   "Format Cells"
+  ],
+  [
+   "Ctrl+Shift+~",
+   "General format"
+  ],
+  [
+   "Ctrl+Shift+!",
+   "Number format"
+  ],
+  [
+   "Ctrl+Shift+@",
+   "Time format"
+  ],
+  [
+   "Ctrl+Shift+#",
+   "Date format"
+  ],
+  [
+   "Ctrl+Shift+$",
+   "Currency format"
+  ],
+  [
+   "Ctrl+Shift+%",
+   "Percent format"
+  ],
+  [
+   "Ctrl+Shift+^",
+   "Scientific format"
+  ],
+  [
+   "Ctrl+Shift+&",
+   "Outline border"
+  ],
+  [
+   "Ctrl+Shift+_",
+   "Border hatayein"
+  ],
+  [
+   "F2",
+   "Cell edit"
+  ],
+  [
+   "F4",
+   "Absolute reference / repeat"
+  ],
+  [
+   "F5",
+   "Go To"
+  ],
+  [
+   "F7",
+   "Spelling"
+  ],
+  [
+   "F9",
+   "Sab calculate"
+  ],
+  [
+   "Shift+F9",
+   "Active sheet calculate"
+  ],
+  [
+   "F11",
+   "Chart sheet"
+  ],
+  [
+   "Alt+F1",
+   "Embedded chart"
+  ],
+  [
+   "Shift+F2",
+   "Note add / edit"
+  ],
+  [
+   "Shift+F3",
+   "Insert Function"
+  ],
+  [
+   "Shift+F10",
+   "Right-click menu"
+  ],
+  [
+   "Shift+F11",
+   "Nayi sheet"
+  ],
+  [
+   "Ctrl+F1",
+   "Ribbon chhupayein"
+  ],
+  [
+   "Ctrl+F2",
+   "Print preview"
+  ],
+  [
+   "Ctrl+F3",
+   "Name Manager"
+  ],
+  [
+   "Ctrl+Shift+F3",
+   "Selection se names"
+  ],
+  [
+   "Alt+F8",
+   "Macros"
+  ],
+  [
+   "Alt+F11",
+   "VBA editor"
+  ],
+  [
+   "F3",
+   "Paste Name"
+  ],
+  [
+   "Alt+=",
+   "AutoSum"
+  ],
+  [
+   "Alt+Enter",
+   "Cell me nayi line"
+  ],
+  [
+   "Ctrl+Enter",
+   "Selected cells me same entry"
+  ],
+  [
+   "Ctrl+Shift+Enter",
+   "Array formula"
+  ],
+  [
+   "Ctrl+;",
+   "Aaj ki date"
+  ],
+  [
+   "Ctrl+Shift+;",
+   "Abhi ka time"
+  ],
+  [
+   "Ctrl+'",
+   "Upar ka formula copy"
+  ],
+  [
+   "Ctrl+Shift+\"",
+   "Upar ki value copy"
+  ],
+  [
+   "Ctrl+`",
+   "Formulas dikhayein"
+  ],
+  [
+   "Ctrl+E",
+   "Flash Fill"
+  ],
+  [
+   "Ctrl+D",
+   "Neeche fill"
+  ],
+  [
+   "Ctrl+R",
+   "Right fill"
+  ],
+  [
+   "Ctrl+K",
+   "Hyperlink"
+  ],
+  [
+   "Ctrl+Q",
+   "Quick Analysis"
+  ],
+  [
+   "Ctrl+T",
+   "Table banayein"
+  ],
+  [
+   "Ctrl+Shift+L",
+   "Filter on/off"
+  ],
+  [
+   "Alt+Down",
+   "Dropdown list kholein"
+  ],
+  [
+   "Ctrl+Space",
+   "Column select"
+  ],
+  [
+   "Shift+Space",
+   "Row select"
+  ],
+  [
+   "Ctrl+Shift++",
+   "Cells insert"
+  ],
+  [
+   "Ctrl+-",
+   "Cells delete"
+  ],
+  [
+   "Ctrl+9",
+   "Row hide"
+  ],
+  [
+   "Ctrl+Shift+9",
+   "Row unhide"
+  ],
+  [
+   "Ctrl+0",
+   "Column hide"
+  ],
+  [
+   "Ctrl+6",
+   "Objects hide / show"
+  ],
+  [
+   "Ctrl+8",
+   "Outline symbols"
+  ],
+  [
+   "Ctrl+Arrow",
+   "Data ke kinare jayein"
+  ],
+  [
+   "Ctrl+Shift+Arrow",
+   "Kinare tak select"
+  ],
+  [
+   "Ctrl+Home",
+   "A1 par jayein"
+  ],
+  [
+   "Ctrl+End",
+   "Aakhri used cell"
+  ],
+  [
+   "Home",
+   "Row ki shuruaat"
+  ],
+  [
+   "Ctrl+Page Down",
+   "Agli sheet"
+  ],
+  [
+   "Ctrl+Page Up",
+   "Pichhli sheet"
+  ],
+  [
+   "Alt+Page Down",
+   "Ek screen right"
+  ],
+  [
+   "Alt+Page Up",
+   "Ek screen left"
+  ],
+  [
+   "Shift+Arrow",
+   "Selection badhayein"
+  ],
+  [
+   "Ctrl+Shift+*",
+   "Current region select"
+  ],
+  [
+   "Ctrl+[",
+   "Precedent cells select"
+  ],
+  [
+   "Ctrl+]",
+   "Dependent cells select"
+  ],
+  [
+   "Alt+;",
+   "Sirf visible cells select"
+  ],
+  [
+   "Shift+Backspace",
+   "Sirf active cell select"
+  ],
+  [
+   "Ctrl+Backspace",
+   "Active cell tak scroll"
+  ],
+  [
+   "Ctrl+Shift+U",
+   "Formula bar chhota / bada"
+  ],
+  [
+   "Ctrl+Shift+O",
+   "Comments / notes wale cells"
+  ],
+  [
+   "Alt+Shift+Right",
+   "Rows / columns group"
+  ],
+  [
+   "Alt+Shift+Left",
+   "Ungroup"
+  ],
+  [
+   "Ctrl+Tab",
+   "Agli workbook"
+  ],
+  [
+   "Alt",
+   "Ribbon key tips"
+  ],
+  [
+   "F1",
+   "Help"
+  ],
+  [
+   "Ctrl+Shift+Page Down",
+   "Agli sheet bhi select karein"
+  ]
+ ],
+ "Adobe Photoshop": [
+  [
+   "Ctrl+N",
+   "New"
+  ],
+  [
+   "Ctrl+O",
+   "Open"
+  ],
+  [
+   "Ctrl+Alt+O",
+   "Bridge me browse"
+  ],
+  [
+   "Ctrl+S",
+   "Save"
+  ],
+  [
+   "Ctrl+Shift+S",
+   "Save As"
+  ],
+  [
+   "Ctrl+Alt+S",
+   "Save a Copy"
+  ],
+  [
+   "Ctrl+Alt+Shift+W",
+   "Export As"
+  ],
+  [
+   "Ctrl+Alt+Shift+S",
+   "Save for Web"
+  ],
+  [
+   "Ctrl+P",
+   "Print"
+  ],
+  [
+   "Ctrl+W",
+   "Close"
+  ],
+  [
+   "Ctrl+Alt+W",
+   "Sab close"
+  ],
+  [
+   "Ctrl+Q",
+   "Photoshop band"
+  ],
+  [
+   "Ctrl+K",
+   "Preferences"
+  ],
+  [
+   "V",
+   "Move tool"
+  ],
+  [
+   "M",
+   "Marquee tool"
+  ],
+  [
+   "L",
+   "Lasso tool"
+  ],
+  [
+   "W",
+   "Selection / Magic Wand"
+  ],
+  [
+   "C",
+   "Crop tool"
+  ],
+  [
+   "I",
+   "Eyedropper"
+  ],
+  [
+   "J",
+   "Healing tools"
+  ],
+  [
+   "B",
+   "Brush / Pencil"
+  ],
+  [
+   "S",
+   "Clone Stamp"
+  ],
+  [
+   "Y",
+   "History Brush"
+  ],
+  [
+   "E",
+   "Eraser"
+  ],
+  [
+   "G",
+   "Gradient / Paint Bucket"
+  ],
+  [
+   "O",
+   "Dodge / Burn / Sponge"
+  ],
+  [
+   "P",
+   "Pen tool"
+  ],
+  [
+   "T",
+   "Type tool"
+  ],
+  [
+   "A",
+   "Path selection"
+  ],
+  [
+   "U",
+   "Shape tools"
+  ],
+  [
+   "H",
+   "Hand tool"
+  ],
+  [
+   "R",
+   "Rotate View"
+  ],
+  [
+   "Z",
+   "Zoom tool"
+  ],
+  [
+   "D",
+   "Default colors"
+  ],
+  [
+   "X",
+   "Colors swap"
+  ],
+  [
+   "Q",
+   "Quick Mask"
+  ],
+  [
+   "F",
+   "Screen mode"
+  ],
+  [
+   "[",
+   "Brush chhota"
+  ],
+  [
+   "]",
+   "Brush bada"
+  ],
+  [
+   "Shift+[",
+   "Brush soft"
+  ],
+  [
+   "Shift+]",
+   "Brush hard"
+  ],
+  [
+   "Number keys",
+   "Opacity set karein"
+  ],
+  [
+   "Caps Lock",
+   "Precise cursor"
+  ],
+  [
+   "Space+drag",
+   "Canvas pan"
+  ],
+  [
+   "Tab",
+   "Panels hide / show"
+  ],
+  [
+   "Shift+Tab",
+   "Side panels hide"
+  ],
+  [
+   "Ctrl++",
+   "Zoom in"
+  ],
+  [
+   "Ctrl+-",
+   "Zoom out"
+  ],
+  [
+   "Ctrl+0",
+   "Screen par fit"
+  ],
+  [
+   "Ctrl+1",
+   "100% zoom"
+  ],
+  [
+   "Ctrl+R",
+   "Rulers"
+  ],
+  [
+   "Ctrl+;",
+   "Guides"
+  ],
+  [
+   "Ctrl+'",
+   "Grid"
+  ],
+  [
+   "Ctrl+H",
+   "Extras chhupayein"
+  ],
+  [
+   "Ctrl+Shift+;",
+   "Snap on/off"
+  ],
+  [
+   "Ctrl+Z",
+   "Undo"
+  ],
+  [
+   "Ctrl+Shift+Z",
+   "Redo"
+  ],
+  [
+   "Ctrl+Alt+Z",
+   "Last state toggle"
+  ],
+  [
+   "Ctrl+X",
+   "Cut"
+  ],
+  [
+   "Ctrl+C",
+   "Copy"
+  ],
+  [
+   "Ctrl+Shift+C",
+   "Copy Merged"
+  ],
+  [
+   "Ctrl+V",
+   "Paste"
+  ],
+  [
+   "Ctrl+Shift+V",
+   "Paste in Place"
+  ],
+  [
+   "Ctrl+T",
+   "Free Transform"
+  ],
+  [
+   "Ctrl+Shift+T",
+   "Transform dohrayein"
+  ],
+  [
+   "Shift+F5",
+   "Fill dialog"
+  ],
+  [
+   "Shift+F6",
+   "Feather"
+  ],
+  [
+   "Alt+Delete",
+   "Foreground color fill"
+  ],
+  [
+   "Ctrl+Delete",
+   "Background color fill"
+  ],
+  [
+   "Ctrl+A",
+   "Select all"
+  ],
+  [
+   "Ctrl+D",
+   "Deselect"
+  ],
+  [
+   "Ctrl+Shift+D",
+   "Reselect"
+  ],
+  [
+   "Ctrl+Shift+I",
+   "Selection ulta"
+  ],
+  [
+   "Ctrl+Alt+A",
+   "Sab layers select"
+  ],
+  [
+   "Ctrl+Alt+R",
+   "Select and Mask"
+  ],
+  [
+   "Ctrl+Shift+N",
+   "New layer"
+  ],
+  [
+   "Ctrl+J",
+   "Layer via copy"
+  ],
+  [
+   "Ctrl+Shift+J",
+   "Layer via cut"
+  ],
+  [
+   "Ctrl+G",
+   "Group layers"
+  ],
+  [
+   "Ctrl+Shift+G",
+   "Ungroup"
+  ],
+  [
+   "Ctrl+E",
+   "Merge layers"
+  ],
+  [
+   "Ctrl+Shift+E",
+   "Merge visible"
+  ],
+  [
+   "Ctrl+Alt+Shift+E",
+   "Stamp visible"
+  ],
+  [
+   "Ctrl+Alt+G",
+   "Clipping mask"
+  ],
+  [
+   "Ctrl+]",
+   "Layer upar"
+  ],
+  [
+   "Ctrl+[",
+   "Layer neeche"
+  ],
+  [
+   "Ctrl+Shift+]",
+   "Layer sabse upar"
+  ],
+  [
+   "Ctrl+Shift+[",
+   "Layer sabse neeche"
+  ],
+  [
+   "Ctrl+/",
+   "Layers lock / unlock"
+  ],
+  [
+   "Ctrl+,",
+   "Layers hide / show"
+  ],
+  [
+   "Ctrl+L",
+   "Levels"
+  ],
+  [
+   "Ctrl+M",
+   "Curves"
+  ],
+  [
+   "Ctrl+U",
+   "Hue / Saturation"
+  ],
+  [
+   "Ctrl+B",
+   "Color Balance"
+  ],
+  [
+   "Ctrl+I",
+   "Invert"
+  ],
+  [
+   "Ctrl+Shift+U",
+   "Desaturate"
+  ],
+  [
+   "Ctrl+Shift+L",
+   "Auto Tone"
+  ],
+  [
+   "Ctrl+Alt+Shift+L",
+   "Auto Contrast"
+  ],
+  [
+   "Ctrl+Shift+B",
+   "Auto Color"
+  ],
+  [
+   "Ctrl+Alt+Shift+B",
+   "Black and White"
+  ]
+ ],
+ "CMD Commands": [
+  [
+   "dir",
+   "Files aur folders ki list"
+  ],
+  [
+   "cd",
+   "Folder badlein"
+  ],
+  [
+   "cd ..",
+   "Ek folder peeche"
+  ],
+  [
+   "D:",
+   "Drive badlein"
+  ],
+  [
+   "md",
+   "Naya folder"
+  ],
+  [
+   "rd",
+   "Khali folder hatayein"
+  ],
+  [
+   "copy",
+   "File copy"
+  ],
+  [
+   "xcopy",
+   "Folders samet copy"
+  ],
+  [
+   "robocopy",
+   "Mazboot copy tool"
+  ],
+  [
+   "move",
+   "File move"
+  ],
+  [
+   "ren",
+   "Naam badlein"
+  ],
+  [
+   "del",
+   "File delete (wapas nahi aati)"
+  ],
+  [
+   "type",
+   "File ka text dekhein"
+  ],
+  [
+   "more",
+   "Page wise output"
+  ],
+  [
+   "find",
+   "File me text dhoondein"
+  ],
+  [
+   "findstr",
+   "Pattern search"
+  ],
+  [
+   "fc",
+   "Do files compare"
+  ],
+  [
+   "comp",
+   "Byte compare"
+  ],
+  [
+   "tree",
+   "Folder tree"
+  ],
+  [
+   "attrib",
+   "File attributes"
+  ],
+  [
+   "where",
+   "Program ki location"
+  ],
+  [
+   "cls",
+   "Screen saaf"
+  ],
+  [
+   "exit",
+   "CMD band"
+  ],
+  [
+   "help",
+   "Commands ki list"
+  ],
+  [
+   "command /?",
+   "Kisi command ki madad"
+  ],
+  [
+   "echo",
+   "Message dikhayein"
+  ],
+  [
+   "title",
+   "Window ka naam"
+  ],
+  [
+   "color 0a",
+   "Text ka rang badlein"
+  ],
+  [
+   "prompt",
+   "Prompt badlein"
+  ],
+  [
+   "date /t",
+   "Date dekhein"
+  ],
+  [
+   "time /t",
+   "Time dekhein"
+  ],
+  [
+   "ver",
+   "Windows version"
+  ],
+  [
+   "vol",
+   "Drive label"
+  ],
+  [
+   "systeminfo",
+   "System ki jankari"
+  ],
+  [
+   "hostname",
+   "Computer ka naam"
+  ],
+  [
+   "whoami",
+   "Current user"
+  ],
+  [
+   "set",
+   "Environment variables"
+  ],
+  [
+   "path",
+   "PATH dekhein"
+  ],
+  [
+   "tasklist",
+   "Chal rahe programs"
+  ],
+  [
+   "taskkill /IM notepad.exe",
+   "Program band karein"
+  ],
+  [
+   "ipconfig",
+   "IP address"
+  ],
+  [
+   "ipconfig /all",
+   "Poori network jankari"
+  ],
+  [
+   "ipconfig /flushdns",
+   "DNS cache saaf"
+  ],
+  [
+   "ping google.com",
+   "Connection test"
+  ],
+  [
+   "tracert google.com",
+   "Raasta dekhein"
+  ],
+  [
+   "pathping google.com",
+   "Network loss check"
+  ],
+  [
+   "nslookup google.com",
+   "DNS lookup"
+  ],
+  [
+   "netstat -an",
+   "Network connections"
+  ],
+  [
+   "getmac",
+   "MAC address"
+  ],
+  [
+   "arp -a",
+   "ARP table"
+  ],
+  [
+   "net user",
+   "Users ki list"
+  ],
+  [
+   "net use",
+   "Network drive"
+  ],
+  [
+   "net share",
+   "Shared folders"
+  ],
+  [
+   "net start",
+   "Chalu services"
+  ],
+  [
+   "sc query",
+   "Service status"
+  ],
+  [
+   "shutdown /s /t 60",
+   "60 second me band"
+  ],
+  [
+   "shutdown /r /t 0",
+   "Turant restart"
+  ],
+  [
+   "shutdown /a",
+   "Shutdown roke"
+  ],
+  [
+   "shutdown /l",
+   "Log off"
+  ],
+  [
+   "chkdsk",
+   "Disk check"
+  ],
+  [
+   "sfc /scannow",
+   "System files repair (admin)"
+  ],
+  [
+   "DISM /Online /Cleanup-Image /RestoreHealth",
+   "Windows image repair (admin)"
+  ],
+  [
+   "driverquery",
+   "Drivers ki list"
+  ],
+  [
+   "powercfg /batteryreport",
+   "Battery report"
+  ],
+  [
+   "gpupdate /force",
+   "Policy update"
+  ],
+  [
+   "gpresult /r",
+   "Policy result"
+  ],
+  [
+   "assoc",
+   "File type association"
+  ],
+  [
+   "ftype",
+   "File type command"
+  ],
+  [
+   "fsutil volume diskfree C:",
+   "Khali jagah (admin)"
+  ],
+  [
+   "label",
+   "Drive label badlein"
+  ],
+  [
+   "compact",
+   "NTFS compression"
+  ],
+  [
+   "cipher",
+   "Encryption dekhein"
+  ],
+  [
+   "expand",
+   "CAB file kholein"
+  ],
+  [
+   "tar -xf file.zip",
+   "Zip extract"
+  ],
+  [
+   "curl -O URL",
+   "File download"
+  ],
+  [
+   "certutil -hashfile file SHA256",
+   "File hash"
+  ],
+  [
+   "clip",
+   "Output clipboard me (dir "
+  ],
+  [
+   " clip)"
+  ],
+  [
+   "sort",
+   "Lines sort"
+  ],
+  [
+   "start .",
+   "Current folder kholein"
+  ],
+  [
+   "notepad",
+   "Notepad kholein"
+  ],
+  [
+   "calc",
+   "Calculator"
+  ],
+  [
+   "mspaint",
+   "Paint"
+  ],
+  [
+   "control",
+   "Control Panel"
+  ],
+  [
+   "taskmgr",
+   "Task Manager"
+  ],
+  [
+   "explorer",
+   "File Explorer"
+  ],
+  [
+   "msinfo32",
+   "System Information"
+  ],
+  [
+   "devmgmt.msc",
+   "Device Manager"
+  ],
+  [
+   "diskmgmt.msc",
+   "Disk Management"
+  ],
+  [
+   "services.msc",
+   "Services"
+  ],
+  [
+   "appwiz.cpl",
+   "Programs uninstall"
+  ],
+  [
+   "ncpa.cpl",
+   "Network adapters"
+  ],
+  [
+   "cleanmgr",
+   "Disk Cleanup"
+  ],
+  [
+   "winver",
+   "Windows version box"
+  ],
+  [
+   "doskey /history",
+   "Purane commands"
+  ],
+  [
+   "pause",
+   "Key dabne tak rukein"
+  ],
+  [
+   "call",
+   "Dusri batch file chalayein"
+  ],
+  [
+   "timeout /t 5",
+   "5 second rukein"
+  ]
+ ]
+}
