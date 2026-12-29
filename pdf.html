@@ -9,11 +9,69 @@
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+/* Quick Shortcuts Card */
+.shortcuts-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  margin: 20px 0;
+  text-decoration: none;
+  color: inherit;
+  background: linear-gradient(135deg, #252b48, #493b70);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.shortcuts-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+}
+.shortcut-icon {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  background: rgba(255,255,255,0.13);
+  border-radius: 15px;
+}
+.shortcut-info { flex: 1; }
+.shortcut-info h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+  color: #fff;
+}
+.shortcut-info p {
+  margin: 0;
+  font-size: 13px;
+  color: #d2d2e8;
+}
+.shortcut-arrow {
+  font-size: 25px;
+  color: #fff;
+  transition: transform .25s ease;
+}
+.shortcuts-card:hover .shortcut-arrow { transform: translateX(5px); }
+</style>
 </head>
 <body><main>
 <a href="index.html">← Portal</a>
 <h1>📚 SNT Library</h1><p id="count">Files aa rahi hain…</p>
 <input id="find" type="search" placeholder="🔍 File ka naam likhein" aria-label="File dhoondhein">
+
+<a href="Short.html" class="shortcuts-card">
+  <div class="shortcut-icon">⚡</div>
+  <div class="shortcut-info">
+    <h2>Quick Shortcuts</h2>
+    <p>Apne sabhi shortcuts ek jagah dekhein</p>
+  </div>
+  <div class="shortcut-arrow">➜</div>
+</a>
+
 <div class="chips" id="chips"></div><div id="list"></div></main>
 <div id="viewer" hidden><div class="bar"><button id="close">✕ Band karein</button><a id="dl" class="btn main" hidden>⬇️ Download</a></div><div id="body"></div></div>
 <script src="files-common.js"></script>
