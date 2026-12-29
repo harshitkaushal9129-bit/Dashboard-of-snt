@@ -179,41 +179,6 @@
                     <i class="fas fa-lock text-red-500 text-xs"></i>
                 </div>
             </div>
-            <div id="admin-links-container" class="glass p-6 rounded-[32px] mb-6 hidden border border-red-500/30 shadow-2xl animate-fade-in">
-                <div class="flex justify-between items-center mb-4 border-b border-white/5 pb-2">
-                    <h4 class="text-sm font-black uppercase tracking-wider text-red-400"><i class="fas fa-folder-open mr-2"></i>Admin Core Console</h4>
-                    <button onclick="document.getElementById('admin-links-container').classList.add('hidden')" class="text-slate-400 hover:text-white text-xs"><i class="fas fa-times"></i></button>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <a href="./admin-queries.html" class="p-4 bg-slate-900/60 rounded-xl border border-white/5 flex items-center gap-3 hover:border-red-500/40 transition-all">
-                        <i class="fas fa-envelope-open-text text-red-400 text-lg"></i>
-                        <div><p class="text-[11px] font-black text-white uppercase">Admin Inbox</p><span class="text-[8px] text-slate-500 uppercase">Queries</span></div>
-                    </a>
-                    <a href="https://harshitkaushal9129-bit.github.io/snt-institute/admin.html" class="p-4 bg-slate-900/60 rounded-xl border border-white/5 flex items-center gap-3 hover:border-red-500/40 transition-all">
-                        <i class="fas fa-tools text-orange-400 text-lg"></i>
-                        <div><p class="text-[11px] font-black text-white uppercase">Admin Portal</p><span class="text-[8px] text-slate-500 uppercase">Management</span></div>
-                    </a>
-                
-                    <a href="https://harshitkaushal9129-bit.github.io/snt-institute/admin_result.html" class="p-4 bg-slate-900/60 rounded-xl border border-white/5 flex items-center gap-3 hover:border-red-500/40 transition-all">
-    <i class="fas fa-chart-bar text-emerald-400 text-lg"></i>
-    <div><p class="text-[11px] font-black text-white uppercase">Exam Results</p><span class="text-[8px] text-slate-500 uppercase">Admin Reports</span></div>
-                    </a>
-                    
-                    
-                    <a href="https://harshitkaushal9129-bit.github.io/snt-institute/admin_timer.html" class="p-4 bg-slate-900/60 rounded-xl border border-white/5 flex items-center gap-3 hover:border-red-500/40 transition-all">
-                        <i class="fas fa-stopwatch text-yellow-400 text-lg"></i>
-                        <div><p class="text-[11px] font-black text-white uppercase">Admin Timer</p><span class="text-[8px] text-slate-500 uppercase">Schedules</span></div>
-                    </a>
-             
-                <a href="https://harshitkaushal9129-bit.github.io/Dashboard-of-snt/upload.html" class="p-4 bg-slate-900/60 rounded-xl border border-white/5 flex items-center gap-3 hover:border-red-500/40 transition-all">
-    <i class="fas fa-cloud-upload-alt text-cyan-400 text-lg"></i>
-    <div>
-        <p class="text-[11px] font-black text-white uppercase">File Upload</p><span class="text-[8px] text-slate-500 uppercase">PDF & Video</span>
-    </div>
-                </a>
-                
-                </div>
-            </div>
             <div id="secret-admin-panel" class="glass p-6 rounded-[32px] mb-6 hidden border-2 border-dashed border-yellow-500 shadow-2xl animate-fade-in">
                 <div class="flex justify-between items-center mb-4 border-b border-white/5 pb-2">
                     <h4 class="text-sm font-black uppercase tracking-wider text-yellow-500 flex items-center gap-2"><i class="fas fa-unlock"></i> Admin Core Console</h4>
@@ -364,25 +329,44 @@
             </div>
             <button onclick="logout()" class="w-full mt-10 bg-red-500/10 text-red-500 p-4 rounded-2xl border border-red-500/20 font-black text-[11px] uppercase tracking-widest">Sign Out Account</button>
         </div>
+        <div id="admin-tab" class="tab-content hidden pb-24 animate-fade-in">
+            <div id="admin-links-container" class="glass p-6 rounded-[32px] mb-6 border border-red-500/30 shadow-2xl animate-fade-in">
+                <div class="flex justify-between items-center mb-4 border-b border-white/5 pb-2">
+                    <h4 class="text-sm font-black uppercase tracking-wider text-red-400"><i class="fas fa-folder-open mr-2"></i>Admin Core Console</h4>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <a target="_blank" rel="noopener" href="./admin-queries.html" class="p-4 bg-slate-900/60 rounded-xl border border-white/5 flex items-center gap-3 hover:border-red-500/40 transition-all">
+                        <i class="fas fa-envelope-open-text text-red-400 text-lg"></i>
+                        <div><p class="text-[11px] font-black text-white uppercase">Admin Inbox</p><span class="text-[8px] text-slate-500 uppercase">Queries</span></div>
+                    </a>
+                    <a target="_blank" rel="noopener" href="https://harshitkaushal9129-bit.github.io/snt-institute/admin.html" class="p-4 bg-slate-900/60 rounded-xl border border-white/5 flex items-center gap-3 hover:border-red-500/40 transition-all">
+                        <i class="fas fa-tools text-orange-400 text-lg"></i>
+                        <div><p class="text-[11px] font-black text-white uppercase">Admin Portal</p><span class="text-[8px] text-slate-500 uppercase">Management</span></div>
+                    </a>
+                
+                    <a target="_blank" rel="noopener" href="https://harshitkaushal9129-bit.github.io/snt-institute/admin_result.html" class="p-4 bg-slate-900/60 rounded-xl border border-white/5 flex items-center gap-3 hover:border-red-500/40 transition-all">
+    <i class="fas fa-chart-bar text-emerald-400 text-lg"></i>
+    <div><p class="text-[11px] font-black text-white uppercase">Exam Results</p><span class="text-[8px] text-slate-500 uppercase">Admin Reports</span></div>
+                    </a>
+                    
+                    
+                    <a target="_blank" rel="noopener" href="https://harshitkaushal9129-bit.github.io/snt-institute/admin_timer.html" class="p-4 bg-slate-900/60 rounded-xl border border-white/5 flex items-center gap-3 hover:border-red-500/40 transition-all">
+                        <i class="fas fa-stopwatch text-yellow-400 text-lg"></i>
+                        <div><p class="text-[11px] font-black text-white uppercase">Admin Timer</p><span class="text-[8px] text-slate-500 uppercase">Schedules</span></div>
+                    </a>
+             
+                <a target="_blank" rel="noopener" href="https://harshitkaushal9129-bit.github.io/Dashboard-of-snt/upload.html" class="p-4 bg-slate-900/60 rounded-xl border border-white/5 flex items-center gap-3 hover:border-red-500/40 transition-all">
+    <i class="fas fa-cloud-upload-alt text-cyan-400 text-lg"></i>
+    <div>
+        <p class="text-[11px] font-black text-white uppercase">File Upload</p><span class="text-[8px] text-slate-500 uppercase">PDF & Video</span>
     </div>
-        
-    <div id="admin-auth-modal" class="modal-overlay" style="display: none;">
-        <div class="glass p-6 rounded-[35px] w-full max-w-[340px] text-center border border-white/10 shadow-2xl animate-fade-in relative">
-            <button onclick="closeAdminAuth()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-sm">
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="w-12 h-12 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
-                <i class="fas fa-lock text-red-500 text-xl"></i>
+                </a>
+                
+                </div>
             </div>
-            <h3 class="text-white font-black italic text-lg mb-1 uppercase tracking-tight">Admin Authentication</h3>
-            <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider mb-5">Restricted Access Zone</p>
-            <div class="mb-4">
-                <input type="password" id="adminPasswordInput" placeholder="ENTER ADMIN PASSWORD" class="w-full bg-slate-950 border border-white/10 rounded-xl p-3 text-center text-[11px] font-bold uppercase tracking-widest text-white outline-none focus:border-red-500/50">
-                <p id="admin-auth-error" class="text-red-500 text-[9px] font-black uppercase tracking-wider mt-2 hidden">Galat Password! Access Denied.</p>
-            </div>
-            <button onclick="verifyAdminPassword()" class="w-full bg-red-600 text-white p-3 rounded-xl font-black text-[11px] uppercase tracking-widest active:scale-95 transition-transform">Verify & Open</button>
         </div>
     </div>
+        
     <div id="game-modal" class="modal-overlay" style="display: none;">
         <div class="glass p-6 rounded-[35px] w-full max-w-[380px] text-center border border-white/10 shadow-2xl animate-fade-in relative max-h-[90vh] overflow-y-auto custom-scrollbar">
             <button onclick="closeArcadeZone()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-sm z-50">
@@ -530,6 +514,7 @@
         <div class="nav-item active" onclick="switchTab('home', this)"><i class="fas fa-th-large"></i><span>Portal</span></div>
         <div class="nav-item" onclick="switchTab('academics', this)"><i class="fas fa-graduation-cap"></i><span>Desk</span></div>
         <div class="nav-item" onclick="switchTab('profile', this)"><i class="fas fa-user-circle"></i><span>My Profile</span></div>
+        <div class="nav-item" id="admin-nav" onclick="handleAdminNavigation()"><i class="fas fa-user-shield"></i><span>Admin</span></div>
     </nav>
     <div id="payment-modal" class="modal-overlay">
         <div class="glass p-6 rounded-[35px] w-[300px] text-center border border-white/10 shadow-2xl animate-fade-in">
@@ -552,7 +537,7 @@
     </div>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup, setPersistence, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
         import { getDatabase, ref, onValue, get, push } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
         // config: firebase-config.js
         const app = initializeApp(firebaseConfig);
@@ -656,27 +641,25 @@
             else alert('Notification band hai. Browser ki site settings mein Allow karein.');
         };
         if ('Notification' in window && Notification.permission === 'granted') document.getElementById('alert-btn').classList.add('hidden');
-        window.handleAdminNavigation = (url) => {
-            window.targetAdminUrl = url;
-            document.getElementById('adminPasswordInput').value = '';
-            document.getElementById('admin-auth-error').classList.add('hidden');
-            document.getElementById('admin-auth-modal').style.display = 'flex';
-        };
-        window.closeAdminAuth = () => {
-            document.getElementById('admin-auth-modal').style.display = 'none';
-        };
-        window.verifyAdminPassword = () => {
-            const enteredPassword = document.getElementById('adminPasswordInput').value;
-            if (enteredPassword === "Gauriji") {
-                document.getElementById('admin-auth-modal').style.display = 'none';
-                if(window.targetAdminUrl === 'links-hub') {
-                    document.getElementById('admin-links-container').classList.remove('hidden');
-                    document.getElementById('admin-links-container').scrollIntoView({ behavior: 'smooth' });
-                } else {
-                    location.href = window.targetAdminUrl;
+        // Admin: सिर्फ owner का Google account (अलग auth, ताकि student login पर असर न पड़े)
+        const OWNER = 'harshitkaushal9129@gmail.com';
+        const adminAuth = getAuth(initializeApp(firebaseConfig, 'admin'));
+        setPersistence(adminAuth, inMemoryPersistence);
+        window.handleAdminNavigation = async () => {
+            try {
+                if (adminAuth.currentUser?.email !== OWNER) {
+                    const google = new GoogleAuthProvider();
+                    google.setCustomParameters({ prompt: 'select_account' });
+                    const { user } = await signInWithPopup(adminAuth, google);
+                    if (user.email !== OWNER || !user.emailVerified) {
+                        await signOut(adminAuth);
+                        return alert(user.email + ' को admin access नहीं है।');
+                    }
                 }
-            } else {
-                document.getElementById('admin-auth-error').classList.remove('hidden');
+                switchTab('admin', document.getElementById('admin-nav'));
+                window.scrollTo(0, 0);
+            } catch (e) {
+                alert('Google login नहीं हुआ: ' + e.code);
             }
         };
         window.renderMenu = () => {
