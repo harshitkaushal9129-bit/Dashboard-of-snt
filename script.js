@@ -1,6 +1,6 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-        import { getDatabase, ref, onValue, get, push } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+        import { getDatabase, ref, onValue, get, push, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
         // config: firebase-config.js
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -105,7 +105,17 @@
         if ('Notification' in window && Notification.permission === 'granted') document.getElementById('alert-btn').classList.add('hidden');
         // Face match: developer.png वाले चेहरे से live camera का मिलान
         const FACE_LIB = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15';
-        let faceOK = false, faceRef = null, faceBusy = false;
+        let faceOK = false, faceRef = null, faceBusy = false, faceLock = null;
+        // Lock: Firebase 'faceLock' node. Khali ho to developer.png aur purana password
+        const cleanPass = t => t.toLowerCase().replace(/[^a-z\u0900-\u097f]/g, '');
+        const hashPass = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(cleanPass(t))))].map(b => b.toString(16).padStart(2, '0')).join('');
+        const checkPass = async t => faceLock ? await hashPass(t) === faceLock.pass : /(kaushalji|koshalji|कौशलजी)/.test(cleanPass(t));
+        const lockPhoto = () => faceLock?.photo || './developer.png';
+        async function loadLock() {
+            faceLock = (await get(ref(db, 'faceLock'))).val();
+            faceRef = null;
+            document.querySelectorAll('#face-ref img, #face-result img:not(#face-shot)').forEach(i => i.src = lockPhoto());
+        }
         async function loadFace() {
             const api = await import(FACE_LIB + '/dist/face-api.esm.js');
             const models = FACE_LIB + '/model';
@@ -113,8 +123,8 @@
             const opts = new api.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.4 });
             const scan = el => api.detectSingleFace(el, opts).withFaceLandmarks().withFaceDescriptor();
             if (!faceRef) {
-                const found = await scan(await api.fetchImage('./developer.png'));
-                if (!found) throw new Error('developer.png mein chehra nahi mila');
+                const found = await scan(await api.fetchImage(lockPhoto()));
+                if (!found) throw new Error('Lock wali photo mein chehra nahi mila');
                 faceRef = found.descriptor;
             }
             return { api, scan };
@@ -127,7 +137,6 @@
                 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
                 const stopMic = () => { if (mic) { mic.onend = mic.onresult = mic.onerror = null; mic.abort(); mic = null; } window.speechSynthesis?.cancel(); };
                 const say = text => { if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(text); u.lang = 'hi-IN'; speechSynthesis.speak(u); };
-                const isPassword = t => /(kaushalji|koshalji|कौशलजी)/.test(t.toLowerCase().replace(/[^a-z\u0900-\u097f]/g, ''));
                 const askPassword = src => {
                     $('face-mic').hidden = false;
                     status('Ye wahi main photo hai. Password bolkar batayein.');
@@ -139,8 +148,8 @@
                         mic = new Speech();
                         mic.lang = 'en-IN';
                         mic.maxAlternatives = 5;
-                        mic.onresult = e => {
-                            const ok = [...e.results[0]].some(r => isPassword(r.transcript));
+                        mic.onresult = async e => {
+                            const ok = (await Promise.all([...e.results[0]].map(r => checkPass(r.transcript)))).includes(true);
                             stopMic();
                             if (ok) success(src);
                             else status('Password galat hai. Dobara bolein.');
@@ -155,7 +164,8 @@
                 const finish = ok => { run++; stopCamera(); stopMic(); $('face-modal').style.display = 'none'; resolve(ok); };
                 const fail = e => status(e.name === 'NotAllowedError' ? 'Camera permission band hai. Settings mein Allow karein ya photo upload karein.' : 'Error: ' + e.message);
                 const matches = (api, found) => found && api.euclideanDistance(faceRef, found.descriptor) < 0.5;
-                const success = src => {
+                const success = (src, byCamera) => {
+                    $('face-change').hidden = !byCamera; // lock sirf live camera verify ke baad badlega
                     run++; stopCamera(); stopMic();
                     $('face-mic').hidden = true;
                     $('face-shot').src = src;
@@ -198,7 +208,7 @@
                                 const c = document.createElement('canvas');
                                 c.width = video.videoWidth; c.height = video.videoHeight;
                                 c.getContext('2d').drawImage(video, 0, 0);
-                                return success(c.toDataURL('image/jpeg'));
+                                return success(c.toDataURL('image/jpeg'), true);
                             }
                             await new Promise(r => setTimeout(r, 200));
                         }
@@ -231,11 +241,40 @@
                 $('face-tab-up').onclick = useUpload;
                 $('face-cancel').onclick = () => finish(false);
                 $('face-open').onclick = () => finish(true);
+                $('face-change').hidden = true;
+                $('face-change').onclick = () => $('face-new').click();
+                $('face-new').onchange = async () => {
+                    const file = $('face-new').files[0];
+                    $('face-new').value = '';
+                    if (!file) return;
+                    try {
+                        const old = prompt('Purana password likhein');
+                        if (old === null) return;
+                        if (!await checkPass(old)) return status('Purana password galat hai');
+                        status('Nayi photo check ho rahi hai...');
+                        const { api, scan } = await getModels();
+                        const img = await api.bufferToImage(file);
+                        const k = Math.min(1, 600 / Math.max(img.width, img.height));
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+                        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                        if (!await scan(c)) return status('Nayi photo mein chehra nahi mila. Saaf photo chunein.');
+                        const pass = prompt('Naya password (ek aasaan English shabd)');
+                        if (pass === null) return;
+                        if (cleanPass(pass).length < 4) return status('Password mein kam se kam 4 akshar rakhein');
+                        if (prompt('Naya password dobara likhein') !== pass) return status('Dono password match nahi hue');
+                        await set(ref(db, 'faceLock'), { photo: c.toDataURL('image/jpeg', 0.85), pass: await hashPass(pass) });
+                        faceOK = false;
+                        finish(false);
+                        alert('✅ Lock badal gaya. Ab nayi photo se verify karein.');
+                    } catch (e) { status('Lock nahi badla: ' + e.message); }
+                };
                 $('face-result').hidden = $('face-open').hidden = true;
                 $('face-scan').hidden = $('face-tabs').hidden = false;
                 $('face-ref').hidden = false;
                 $('face-modal').style.display = 'flex';
-                useCamera();
+                status('Lock load ho raha hai...');
+                loadLock().then(useCamera).catch(fail);
             });
         }
         window.handleAdminNavigation = async () => {
