@@ -110,7 +110,7 @@
             const api = await import(FACE_LIB + '/dist/face-api.esm.js');
             const models = FACE_LIB + '/model';
             await Promise.all([api.nets.tinyFaceDetector, api.nets.faceLandmark68Net, api.nets.faceRecognitionNet].map(n => n.loadFromUri(models)));
-            const opts = new api.TinyFaceDetectorOptions({ inputSize: 320 });
+            const opts = new api.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.4 });
             const scan = el => api.detectSingleFace(el, opts).withFaceLandmarks().withFaceDescriptor();
             if (!faceRef) {
                 const found = await scan(await api.fetchImage('./developer.png'));

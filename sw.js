@@ -1,5 +1,5 @@
 // SNT God Mode Service Worker
-const CACHE = 'dash-v3';
+const CACHE = 'dash-v4';
 
 self.addEventListener('install', () => self.skipWaiting());
 
