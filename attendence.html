@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <script src="firebase-config.js"></script>
+<script src="session.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>SNT - Smart Register & Calendar</title>
@@ -163,7 +164,8 @@
         const todayStr = realToday.toISOString().split('T')[0];
         document.getElementById('today-date-display').innerText = realToday.toDateString();
 
-        onAuthStateChanged(auth, (user) => {
+        onAuthStateChanged(auth, () => {
+            const user = sntUser();
             if (user) {
                 currentUser = user;
                 loadData();

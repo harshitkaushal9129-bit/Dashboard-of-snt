@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <script src="firebase-config.js"></script>
+<script src="session.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>SNT computer  Institute - student Portal</title>
@@ -21,19 +22,12 @@
 <img src="./SNT.jpg" class="w-20 h-20 mx-auto rounded-full border-4 border-sky-500 animate-bounce" alt="SNT Logo">
 <h2 class="text-2xl font-black text-white mt-2" style="text-shadow:0 0 12px #f0f">SNT INSTITUTE</h2>
 <p id="l-title" class="text-lg font-black text-cyan-300 mt-2"></p>
-<input id="l-email" style="display:none" type="email" placeholder="Gmail ID">
-<div style="display:flex;gap:6px"><input id="l-pass" type="password" placeholder="Password (kam se kam 6)"><button type="button" style="width:64px;flex:none" onclick="const p=$('l-pass');p.type=p.type==='password'?'text':'password';this.innerText=p.type==='password'?'👁️':'🙈'">👁️</button></div>
-<div class="reg" style="display:none;gap:6px"><input id="l-pass2" type="password" placeholder="Password dobara likhein"><button type="button" style="width:64px;flex:none" onclick="const p=$('l-pass2');p.type=p.type==='password'?'text':'password';this.innerText=p.type==='password'?'👁️':'🙈'">👁️</button></div>
-<input id="l-sid" placeholder="Student ID (SNT-XXXXX)">
-<input id="l-name" style="display:none" placeholder="Student ka naam">
-<input id="l-dob" style="display:none" type="date" aria-label="Date of birth">
+<input id="l-sid" placeholder="Student ID (SNT-XXXXX)" autocomplete="username">
+<label for="l-dob" class="block text-left text-xs font-bold text-cyan-300 mt-2">Date of Birth</label>
+<input id="l-dob" type="date">
 <div style="display:flex;gap:6px;align-items:center;margin-top:10px"><canvas id="l-cap" width="200" height="50" class="rounded-lg" style="flex:1;min-width:0"></canvas><button type="button" style="width:64px;flex:none;margin:0" onclick="newCaptcha()">🔄</button></div>
 <input id="l-code" placeholder="Captcha likhein" autocomplete="off">
 <button id="l-go">⚡ LOGIN</button>
-<button id="l-switch">✨ PEHLI BAAR? ACCOUNT BANAYEIN</button>
-<a class="log" id="l-reset" onclick="resetPass()">Password bhool gaye / set karein</a>
-<a id="l-change" onclick="setMode('change')">Gmail change request</a>
-<input id="l-new" style="display:none" type="email" placeholder="Naya Gmail">
 <p id="l-msg" style="display:none;margin-top:12px;padding:12px;border-radius:12px;border:2px solid;font-weight:700;font-size:13px"></p>
 </div></div></div>
     

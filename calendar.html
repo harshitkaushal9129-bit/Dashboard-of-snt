@@ -2,6 +2,7 @@
 <html lang="hi">
 <head>
 <script src="firebase-config.js"></script>
+<script src="session.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SNT Attendance & Festival Calendar</title>
@@ -124,7 +125,8 @@
     const fixedFestivals = { "2026": { "01-01": "नया साल", "14-01": "मकर संक्रांति", "26-01": "गणतंत्र दिवस", "15-02": "महाशिवरात्रि", "04-03": "होली", "15-08": "स्वतंत्रता दिवस", "25-12": "क्रिसमस" } };
 
     // Dashboard Match Logic: Email se student dhundna
-    auth.onAuthStateChanged((user) => {
+    auth.onAuthStateChanged(() => {
+        const user = sntUser();
         if (user) {
             db.ref('students').orderByChild('email').equalTo(user.email).on('value', (snap) => {
                 if (snap.exists()) {
@@ -177,7 +179,7 @@
                 // Attendance Match Logic: "RollNumber_YYYY-MM-DD" or "UID_YYYY-MM-DD"
                 // Pehle hum studentId se check karenge, fir UID se agar zaroorat padi
                 const rollID = `${studentData.studentId}_${dateKey}`;
-                const userUID = auth.currentUser.uid;
+                const userUID = sntUser().uid;
                 const uidID = `${userUID}_${dateKey}`;
 
                 const attRecord = allData[rollID] || allData[uidID];

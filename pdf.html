@@ -8,6 +8,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="session.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 /* Quick Shortcuts Card */
@@ -97,7 +98,8 @@ const draw = () => {
 };
 $('chips').onclick = e => { if (e.target.dataset.c) { pick = e.target.dataset.c; draw(); } };
 $('find').oninput = draw;
-auth.onAuthStateChanged(u => {
+auth.onAuthStateChanged(a => {
+  const u = sntUser() || a;
   if (!u) return $('list').innerHTML = '<p>Pehle <a href="index.html">login</a> karein</p>';
   ['files_meta', 'myPDFs', 'myImages'].forEach(p => db.ref(p).on('value', s => { all[p] = s.val() || {}; draw(); }));
 });

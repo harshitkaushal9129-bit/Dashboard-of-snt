@@ -2,6 +2,7 @@
 <html lang="hi">
 <head>
 <script src="firebase-config.js"></script>
+<script src="session.js"></script>
   <link rel="icon" type="image/jpeg" href="SNT.jpg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -161,7 +162,8 @@
     let studentData = null;
     let activeEditField = "";
 
-    auth.onAuthStateChanged((user) => {
+    auth.onAuthStateChanged(() => {
+      const user = sntUser();
       if (user) { loadMyData(user.email); }
       else { window.location.href = "index.html"; }
     });
@@ -301,7 +303,7 @@
     }
 
     function closeModal() { document.getElementById('pay-modal').style.display = 'none'; }
-    function logout() { auth.signOut().then(() => window.location.href = "index.html"); }
+    function logout() { localStorage.removeItem(SNT_KEY); auth.signOut().then(() => window.location.href = "index.html"); }
 
     document.onkeydown = e => {
         if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74 || e.keyCode == 67)) || (e.ctrlKey && e.keyCode == 85)) return false;

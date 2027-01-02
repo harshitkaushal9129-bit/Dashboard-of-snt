@@ -1,5 +1,5 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
         import { getDatabase, ref, onValue, get, push, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
         // config: firebase-config.js
         const app = initializeApp(firebaseConfig);
@@ -19,8 +19,10 @@
             document.body.classList.add('light-mode');
             setTimeout(() => { const icon = document.querySelector('#theme-toggle i'); if(icon) icon.className = 'fas fa-sun'; }, 100);
         }
-        onAuthStateChanged(auth, async (user) => {
-            if (user && await allowed(user)) {
+        let started = false;
+        async function startPortal(user) {
+                if (started) return;
+                started = true;
                 document.getElementById('auth-container').classList.add('hidden');
                 document.getElementById('dashboard').classList.remove('hidden');
                 document.getElementById('navbar').classList.remove('hidden');
@@ -29,10 +31,10 @@
                 document.getElementById('greeting-msg').innerText = hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : "Good Evening";
                 onValue(ref(db, 'students'), (snapshot) => {
                     if (snapshot.exists()) {
-                        const sData = Object.values(snapshot.val()).find(s => clean(s.email) === clean(user.email));
+                        const sData = Object.values(snapshot.val()).find(s => clean(s.studentId) === clean(user.sid));
                         if (sData) {
                             document.getElementById('user-name-home').innerText = sData.name;
-                            document.getElementById('user-email-home').innerText = user.email;
+                            document.getElementById('user-email-home').innerText = sData.email || '';
                             document.getElementById('user-img-home').src = sData.profilePic || sData.profilePicture || user.photoURL;
                             
                             // Real-time Dynamic Bakaya Fees Calculation Logic Embedded Here
@@ -85,8 +87,7 @@
                     phoneAlert();
                 });
                 renderMenu();
-            }
-        });
+        }
         const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
         let latest = '', lastUnseen = null;
         async function phoneAlert() {
@@ -320,29 +321,9 @@
             p.style.color = p.style.borderColor = ok ? '#4ade80' : '#fde047';
         };
         window.$ = $;
-        window.setMode = m => {
-            const show = { login:['l-sid','l-pass'], register:['l-email','l-pass','l-pass2','l-sid','l-name','l-dob'], change:['l-sid','l-name','l-dob','l-new'] }[m];
-            ['l-email','l-pass','l-pass2','l-sid','l-name','l-dob','l-new'].forEach(id => {
-                const el = $(id), row = el.parentElement.style.gap ? el.parentElement : el;
-                row.style.display = show.includes(id) ? (row === el ? '' : 'flex') : 'none';
-            });
-            $('l-reset').style.display = $('l-change').style.display = m === 'login' ? '' : 'none';
-            $('l-title').innerText = { login:'🔐 LOGIN', register:'📝 NAYA ACCOUNT (REGISTRATION)', change:'📨 GMAIL CHANGE REQUEST' }[m];
-            $('l-go').innerText = { login:'⚡ LOGIN', register:'✨ ACCOUNT BANAYEIN', change:'📨 REQUEST BHEJEIN' }[m];
-            $('l-switch').innerText = m === 'login' ? '✨ PEHLI BAAR? ACCOUNT BANAYEIN' : '⬅️ LOGIN PAR WAPAS';
-            $('l-switch').onclick = () => setMode(m === 'login' ? 'register' : 'login');
-            $('l-go').onclick = async () => { $('l-go').disabled = true; try { await (m === 'change' ? changeGmail() : doAuth(m)); } finally { $('l-go').disabled = false; } };
-            msg('');
-        };
-        const emailOf = async sid => {
-            const snap = await get(ref(db, 'students'));
-            const st = Object.values(snap.val() || {}).find(x => clean(x.studentId) === clean(sid));
-            return String(st?.email || '').includes('@') ? st.email.trim().toLowerCase() : '';
-        };
-        setMode('login');
         const val = id => $(id).value.trim();
         const clean = t => String(t || '').trim().toUpperCase().replace(/\s+/g, ' ');
-        let captcha = '', pending = null, registering = false;
+        let captcha = '';
         window.newCaptcha = () => {
             captcha = Array.from({length:5}, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('');
             const c = $('l-cap').getContext('2d'); c.fillStyle = '#111827'; c.fillRect(0,0,200,50);
@@ -351,75 +332,59 @@
         };
         newCaptcha();
         const captchaOk = () => { const ok = val('l-code').toUpperCase() === captcha; if (!ok) msg('Captcha galat hai'); newCaptcha(); return ok; };
+        // Record ki DOB: 5/8/2005, 05-08-2005, 5/Aug/2005 ya 2005-08-05
         const dobSame = (saved, iso) => {
-            const [d, m, y] = String(saved || '').split('/'); const [iy, im, id] = iso.split('-').map(Number);
-            const mon = Number(m) || MONTHS.findIndex(x => x.toLowerCase().startsWith(String(m).slice(0,3).toLowerCase())) + 1;
+            const p = String(saved || '').trim().split(/[\/\-. ]+/);
+            if (p.length !== 3) return false;
+            if (p[0].length === 4) p.reverse();
+            const [d, m, y] = p;
+            const mon = Number(m) || MONTHS.findIndex(x => x.toLowerCase().startsWith(m.slice(0, 3).toLowerCase())) + 1;
+            const [iy, im, id] = iso.split('-').map(Number);
             return +y === iy && mon === im && +d === id;
         };
-        window.doAuth = async mode => {
-            let email = val('l-email').toLowerCase(); const pass = $('l-pass').value;
-            const info = { sid: val('l-sid'), name: val('l-name'), dob: val('l-dob') };
-            if (!info.sid || !pass || (mode === 'register' && (!email || !info.name || !info.dob))) return msg(mode === 'login' ? 'Student ID aur password likhein' : 'Sab details bharein');
-            if (mode === 'register' && pass !== $('l-pass2').value) return msg('Dono password alag hain');
-            if (mode === 'register' && pass.length < 6) return msg('Password kam se kam 6 akshar ka rakhein');
-            if (!captchaOk()) return;
-            msg('Check ho raha hai...'); pending = info;
-            try {
-                if (mode === 'register') {
-                    registering = true;
-                    const { user } = await createUserWithEmailAndPassword(auth, email, pass);
-                    await sendEmailVerification(user); await signOut(auth);
-                    setMode('login'); msg('✅ Verification link bheja gaya. Inbox/Spam mein click karke LOGIN karein.', true);
-                } else {
-                    email = await emailOf(info.sid);
-                    if (!email) { pending = null; return msg('Is Student ID par koi Gmail record mein nahi hai'); }
-                    await signInWithEmailAndPassword(auth, email, pass);
-                }
-            } catch (e) {
-                msg(e.code === 'auth/email-already-in-use' ? 'Account pehle se hai. "Password set karein" dabayein.' : 'Login nahi hua. Details aur password check karein.');
-            } finally { registering = false; }
+        // Database rules login maangte hon to anonymous sign-in (Console mein enable karein)
+        const guestAuth = async () => {
+            await auth.authStateReady();
+            if (!auth.currentUser) await signInAnonymously(auth).catch(() => {});
         };
-        async function allowed(user) {
-            if (registering) return false;
-            const info = pending;
-            const fail = async t => { msg(t); await signOut(auth); return false; };
-            if (!user.emailVerified) {
-                if (!info) return fail('Pehle Gmail verify karein');
-                await sendEmailVerification(user).catch(() => {});
-                return fail('Gmail verify nahi hai. Inbox/Spam mein link dekhein.');
-            }
+        const findStudent = async (sid, dob) => {
             const snap = await get(ref(db, 'students'));
-            const st = Object.values(snap.val() || {}).find(x => clean(x.email) === clean(user.email));
-            if (!st) return fail('Ye Gmail institute ke record mein nahi hai');
-            if (info && (clean(st.studentId) !== clean(info.sid) || (info.name && clean(st.name) !== clean(info.name)) || (info.dob && !dobSame(st.dob, info.dob)))) return fail('ID, naam ya DOB match nahi hua');
-            pending = null; return true;
-        }
-        window.resetPass = async () => {
-            const link = $('l-reset');
-            if (!val('l-sid')) return msg('Pehle upar Student ID likhein');
-            const email = await emailOf(val('l-sid')).catch(() => '');
-            if (!email) return msg('Is Student ID par koi Gmail record mein nahi hai');
-            if (link.dataset.wait) return;
-            link.dataset.wait = 1; msg('Link bheja ja raha hai...');
-            try {
-                await sendPasswordResetEmail(auth, email);
-                msg('✅ Agar account bana hai to reset link record wale Gmail par bhej diya gaya. Inbox aur Spam dono dekhein.', true);
-            } catch (e) { delete link.dataset.wait; return msg('Link nahi gaya. Gmail aur internet check karein.'); }
-            let n = 60;
-            const t = setInterval(() => {
-                link.innerText = n > 0 ? `✅ Link bheja gaya, dobara ${n--}s baad` : 'Password bhool gaye / set karein';
-                if (link.innerText.startsWith('Password')) { clearInterval(t); delete link.dataset.wait; }
-            }, 1000);
+            return Object.values(snap.val() || {}).find(x => clean(x.studentId) === clean(sid) && dobSame(x.dob, dob));
         };
-        window.changeGmail = async () => {
-            if (!val('l-sid') || !val('l-name') || !val('l-dob') || !val('l-new')) return msg('Student ID, naam, DOB aur naya Gmail bharein');
+        const saveSession = (st, dob) => localStorage.setItem(SNT_KEY, JSON.stringify({
+            sid: st.studentId, dob, name: st.name || '',
+            // Gmail na ho to nakli pata, taaki kisi aur ka record match na ho
+            email: st.email || clean(st.studentId).toLowerCase() + '@snt.local'
+        }));
+        const doLogin = async () => {
+            const sid = val('l-sid'), dob = val('l-dob');
+            if (!sid || !dob) return msg('Student ID aur Date of Birth bharein');
             if (!captchaOk()) return;
+            msg('Check ho raha hai...');
             try {
-                await push(ref(db, 'emailChangeRequests'), { studentId: val('l-sid'), name: val('l-name'), dob: val('l-dob'), newEmail: val('l-new'), time: new Date().toISOString() });
-                msg('✅ Request bhej di. Admin pehchaan check karke Gmail badlega.', true);
-            } catch (e) { msg('Request nahi gayi. Institute se sampark karein.'); }
+                await guestAuth();
+                const st = await findStudent(sid, dob);
+                if (!st) return msg('Student ID ya DOB match nahi hua');
+                saveSession(st, dob);
+                msg('');
+                startPortal(sntUser());
+            } catch (e) { msg('Login nahi hua. Internet check karein ya institute se sampark karein.'); }
         };
-        window.logout = () => signOut(auth).then(() => location.reload());
+        $('l-go').onclick = async () => { $('l-go').disabled = true; try { await doLogin(); } finally { $('l-go').disabled = false; } };
+        // Pehle se login ho to record dobara jaanch kar portal kholein
+        (async () => {
+            let saved = null;
+            try { saved = JSON.parse(localStorage.getItem(SNT_KEY)); } catch (e) {}
+            if (!saved) return;
+            try {
+                await guestAuth();
+                const st = await findStudent(saved.sid, saved.dob);
+                if (!st) return localStorage.removeItem(SNT_KEY);
+                saveSession(st, saved.dob);
+                startPortal(sntUser());
+            } catch (e) { msg('Record load nahi hua. Dobara LOGIN karein.'); }
+        })();
+        window.logout = () => { localStorage.removeItem(SNT_KEY); signOut(auth).then(() => location.reload()); };
         window.switchTab = (tab, el) => {
             document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));

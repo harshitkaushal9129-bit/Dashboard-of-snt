@@ -2,6 +2,7 @@
 <html lang="hi">
 <head>
 <script src="firebase-config.js"></script>
+<script src="session.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SNT - Smart Ledger</title>
@@ -72,9 +73,10 @@
         const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
         let adminPin = "";
 
-        auth.onAuthStateChanged((user) => {
+        auth.onAuthStateChanged(() => {
+            const user = sntUser();
             if (user) loadSmartLedger(user.email);
-            else window.location.href = 'login.html';
+            else window.location.href = 'index.html';
         });
 
         function loadSmartLedger(email) {

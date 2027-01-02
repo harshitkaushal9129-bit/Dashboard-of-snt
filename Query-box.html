@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <script src="firebase-config.js"></script>
+<script src="session.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>SNT - Query Box</title>
@@ -72,7 +73,8 @@
 
         let currentUser = null;
 
-        onAuthStateChanged(auth, (user) => { 
+        onAuthStateChanged(auth, () => {
+            const user = sntUser(); 
             if(user) {
                 currentUser = user; 
                 loadMyQueries();
@@ -91,7 +93,7 @@
 
                     Object.keys(data).reverse().forEach(key => {
                         const q = data[key];
-                        if(q.uid === currentUser.uid) {
+                        if((q.uid === currentUser.uid || q.email === currentUser.email)) {
                             hasQueries = true;
                             listContainer.innerHTML += `
                                 <div class="glass p-5 rounded-3xl query-card flex justify-between items-center border-l-4 ${q.status === 'Pending' ? 'border-yellow-500' : 'border-emerald-500'}">
